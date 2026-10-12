@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>I crawled five documentation sites with Olostep</title><style>
+:root{--bg:#fbfbfa;--fg:#1c1f21;--muted:#5d6468;--line:#d9dcde;--accent:#0d7a7a;--accent2:#7a8a8a;--soft:#e8f4f4;--code:#f1f2f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--fg:#e6e8e9;--muted:#9aa3a7;--line:#2e3538;--accent:#3fb5b5;--accent2:#7f9292;--soft:#1b2a2b;--code:#1d2326}}
+:root[data-theme="dark"]{--bg:#14181a;--fg:#e6e8e9;--muted:#9aa3a7;--line:#2e3538;--accent:#3fb5b5;--accent2:#7f9292;--soft:#1b2a2b;--code:#1d2326}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font:700 2rem/1.2 Arial,Helvetica,sans-serif;margin:0 0 8px}
+h2{font:700 1.3rem/1.3 Arial,Helvetica,sans-serif;margin:2.2em 0 .5em;color:var(--accent)}
+.by{color:var(--muted);font:14px/1.5 Arial,Helvetica,sans-serif;margin-bottom:24px}
+.box{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;margin:20px 0}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font:14px/1.4 Arial,Helvetica,sans-serif}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+pre{background:var(--code);padding:12px;overflow-x:auto;font:13px/1.5 Consolas,Menlo,monospace;border-radius:4px}
+pre.mermaid{background:transparent;text-align:center}
+.chart{width:100%;height:auto;display:block;margin:12px 0}
+.chart .bg{fill:var(--line)}.chart .fg{fill:var(--accent)}.chart .fg2{fill:var(--accent2)}
+.chart .lab{fill:var(--fg);font:14px Arial,Helvetica,sans-serif}.chart .val{fill:var(--fg);font:13px Arial,Helvetica,sans-serif}.chart .note{fill:var(--muted);font:12px Arial,Helvetica,sans-serif}
+.cap{color:var(--muted);font:13px/1.4 Arial,Helvetica,sans-serif;margin:0 0 16px}
+code{font:0.9em Consolas,Menlo,monospace;background:var(--code);padding:1px 4px;border-radius:3px}
+</style></head><body><main>
+<h1>I crawled five documentation sites with Olostep. Here is what came back.</h1>
+<div class="by">Mumpe Cydrone, Kampala, Uganda. Run on 11 October 2026 on the free tier. An independent test, with no affiliation to any site tested.</div>
+
+<div class="box"><strong>In short.</strong> Olostep returned Markdown for the pages I requested, and fetching it cost no extra credits. The weak spot was finding the pages. On two sites it spent its page limit on raw source files and duplicate copies, and on one site the same settings returned 9 pages in one run and 1 page in the next.</div>
+
+<h2>What I wanted to find out</h2>
+<p>AI agents and search tools read documentation as Markdown. If a crawl skips pages or mangles code, the model reads a damaged copy of the docs. I wanted to know how much of a real documentation site survives a crawl.</p>
+<p>I picked Olostep because its crawl endpoint has a free tier of 500 credits, and because I work on developer documentation and wanted evidence, not opinion.</p>
+
+<h2>How I did it</h2>
+<p>For each site I crawled one section, fetched the Markdown for every page found, fetched the original page as HTML, and compared the two.</p>
+<pre class="mermaid">
+graph LR
+A[Start address] --> B[Olostep crawl]
+B --> C[List of pages found]
+C --> D[Markdown for each page]
+C --> E[Original HTML for each page]
+D --> F[Comparison script]
+E --> F
+F --> G[Scores and CSV files]
+</pre>
+<div class="scroll"><table>
+<tr><th>Site</th><th>Built with</th><th>Section crawled</th><th>Pages expected</th></tr>
+<tr><td>Lugha API docs (mine)</td><td>Sphinx, 7 language builds</td><td>Whole site</td><td>56</td></tr>
+<tr><td>Fabric</td><td>Sphinx on Read the Docs</td><td>Whole site</td><td>19</td></tr>
+<tr><td>Slack developer docs</td><td>Docusaurus</td><td>/reference/block-kit</td><td>81</td></tr>
+<tr><td>vLLM</td><td>MkDocs Material</td><td>/en/latest/features</td><td>63</td></tr>
+<tr><td>Snyk</td><td>GitBook</td><td>/developer-tools/snyk-cli/commands</td><td>41</td></tr>
+</table></div>
+<p class="cap">Expected counts come from each site's sitemap or Sphinx search index. Lugha is 8 pages in each of 7 languages, assuming every language build matches the English one.</p>
+
+<h2>Why I did it this way</h2>
+<p><strong>Sections, not whole sites.</strong> Slack alone has 3,250 pages. One section each kept the plan at 264 credits, inside the free 500.</p>
+<p><strong>The live page as the answer key.</strong> Sphinx, Docusaurus, MkDocs and GitBook store their sources differently. Every one of them publishes HTML, so I counted code blocks, tables and internal links in the page itself, and checked whether the Markdown kept them.</p>
+<p><strong>Default settings.</strong> A first time user gets defaults, so that is what I tested.</p>
+<p><strong>A site I wrote.</strong> My Lugha docs are in the set because I know exactly what each page contains.</p>
+
+<h2>Results</h2>
+<h3 style="font:600 1rem Arial,Helvetica,sans-serif">Did it find the pages?</h3>
+<svg viewBox="0 0 680 270" role="img" aria-label="Distinct real pages returned versus pages expected, per site" class="chart">
+<text x="0" y="28" class="lab">Fabric</text>
+<rect x="150" y="14" width="300" height="20" class="bg"/>
+<rect x="150" y="14" width="205" height="20" class="fg"/>
+<text x="462" y="28" class="val">13 of 19</text>
+<text x="150" y="50" class="note">plus 6 raw source files</text>
+<text x="0" y="78" class="lab">Lugha (mine)</text>
+<rect x="150" y="64" width="300" height="20" class="bg"/>
+<rect x="150" y="64" width="262" height="20" class="fg"/>
+<text x="462" y="78" class="val">49 of 56</text>
+<text x="150" y="100" class="note">errors page missing in all 7 languages</text>
+<text x="0" y="128" class="lab">Slack Block Kit</text>
+<rect x="150" y="114" width="300" height="20" class="bg"/>
+<rect x="150" y="114" width="300" height="20" class="fg"/>
+<text x="462" y="128" class="val">81 of 81</text>
+<text x="0" y="178" class="lab">vLLM features</text>
+<rect x="150" y="164" width="300" height="20" class="bg"/>
+<rect x="150" y="164" width="5" height="20" class="fg"/>
+<text x="462" y="178" class="val">1 of 63</text>
+<text x="150" y="200" class="note">an earlier run returned 9</text>
+<text x="0" y="228" class="lab">Snyk CLI commands</text>
+<rect x="150" y="214" width="300" height="20" class="bg"/>
+<rect x="150" y="214" width="263" height="20" class="fg"/>
+<text x="462" y="228" class="val">36 of 41</text>
+<text x="150" y="250" class="note">plus 5 .md duplicates</text>
+</svg>
+<p class="cap">Distinct real pages returned, against pages expected. Raw source files and duplicate copies are not counted as real pages.</p>
+<p>Slack was complete: 81 of 81. Fabric returned 13 of 19, and the six it missed were api/config, api/executor, api/testing, api/transfer, concepts/networking and upgrading. The crawl had spent six of its 19 credits on raw <code>.rst.txt</code> source files, exactly the size of the gap. Snyk did the same with five <code>.md</code> copies of pages it already had. Five real pages never arrived.</p>
+<p>Lugha returned 49 of 56. The errors page is missing in all seven languages, which suggests one cause, not seven. vLLM returned 1 page on the full run.</p>
+
+<h3 style="font:600 1rem Arial,Helvetica,sans-serif">Did the structure survive?</h3>
+<svg viewBox="0 0 680 230" role="img" aria-label="Share of code blocks and internal links kept, per site" class="chart">
+<text x="0" y="38" class="lab">Fabric</text>
+<rect x="150" y="10" width="300" height="18" class="bg"/>
+<rect x="150" y="10" width="94" height="18" class="fg"/>
+<text x="462" y="23" class="val">code 31.2%</text>
+<rect x="150" y="34" width="300" height="18" class="bg"/>
+<rect x="150" y="34" width="300" height="18" class="fg2"/>
+<text x="462" y="47" class="val">links 100.0%</text>
+<text x="0" y="100" class="lab">Lugha (mine)</text>
+<rect x="150" y="72" width="300" height="18" class="bg"/>
+<rect x="150" y="72" width="10" height="18" class="fg"/>
+<text x="462" y="85" class="val">code 3.4%</text>
+<rect x="150" y="96" width="300" height="18" class="bg"/>
+<rect x="150" y="96" width="300" height="18" class="fg2"/>
+<text x="462" y="109" class="val">links 100.0%</text>
+<text x="0" y="162" class="lab">Slack Block Kit</text>
+<rect x="150" y="134" width="300" height="18" class="bg"/>
+<rect x="150" y="134" width="241" height="18" class="fg"/>
+<text x="462" y="147" class="val">code 80.2%</text>
+<rect x="150" y="158" width="300" height="18" class="bg"/>
+<rect x="150" y="158" width="151" height="18" class="fg2"/>
+<text x="462" y="171" class="val">links 50.2%</text>
+<text x="150" y="222" class="note">vLLM (1 page returned) and Snyk are left out of this chart.</text>
+</svg>
+<p class="cap">Share of code blocks and internal links in the original page that the script found again in the Markdown.</p>
+<div class="scroll"><table>
+<tr><th>Site</th><th>Code blocks kept</th><th>Tables kept</th><th>Links kept</th></tr>
+<tr><td>Fabric</td><td>31.2%</td><td>none in sample</td><td>100%</td></tr>
+<tr><td>Lugha</td><td>3.4%</td><td>0.0%</td><td>100%</td></tr>
+<tr><td>Slack</td><td>80.2%</td><td>1.0%</td><td>50.2%</td></tr>
+<tr><td>vLLM</td><td>none in sample</td><td>0.0%</td><td>100% (1 page)</td></tr>
+<tr><td>Snyk</td><td>to be added</td><td>to be added</td><td>to be added</td></tr>
+</table></div>
+<p>These are counts from my script, not a judgement of quality, and I read them with care. The Markdown also carries the page's navigation menu and footer, which can lift link scores. Here is the top and the tail of Fabric's home page as Olostep returned it:</p>
+<pre>Welcome to Fabric's documentation![&para;](#welcome-to-fabric-s-documentation "Permalink to this headline")
+======================================================================================================
+...
+### Navigation
+*   [Getting started](getting-started.html)
+...
+&copy;2026 Jeff Forcier. | Powered by [Sphinx 4.3.2](http://sphinx-doc.org/) ...</pre>
+<p>Each heading carries a <code>[&para;]</code> permalink link, and the sidebar and footer come along with the content. A pipeline that wants only the article would have to strip them.</p>
+
+<h2>Challenges and how I solved them</h2>
+<p><strong>One address, one page.</strong> Starting Fabric at <code>/en/latest/</code> returned 1 page. Starting at <code>/en/latest/index.html</code> returned 5, which was my limit. I now start every crawl from an explicit page address.</p>
+<p><strong>The same settings, different answers.</strong> vLLM returned 9 real pages with a limit of 10, then 1 page with a limit of 63. Slack returned 1 page on three attempts at a limit of 10, even from different start addresses, then all 81 at a limit of 81. I ran every site at least twice and report the spread instead of picking the best run.</p>
+<p><strong>The limit gets eaten.</strong> When the limit equals the page count, any extra file takes a real page's place. My fix is to set the limit above the expected count and exclude those paths. I have not tested that yet.</p>
+<p><strong>Cost.</strong> I assumed fetching the Markdown would cost credits. It did not. My dashboard fell from 489 to 448 after a 41 page run, exactly one credit per crawled page.</p>
+<p><strong>My own counter.</strong> My first scoring showed 0% of Fabric's code blocks kept. After I taught the script to count indented code and to resolve links against the final address, rescoring the same saved pages gave 36.7%. Same files, different answer. The measurement was the problem.</p>
+
+<h2>Lessons learned</h2>
+<p>A full page limit is not a full crawl, so check the list of pages, not only the count. Run it twice. Test your own measuring tool before you blame the tool you are measuring. And read the pricing page, then confirm it on the dashboard.</p>
+
+<h2>Limits of this test</h2>
+<p>Five sites, one section from each large one, one location, one day and default settings. The counter looks at structure, not readability, and I have not hand checked a sample of pages yet. Treat the percentages as a starting point.</p>
+
+<h2>Reproduce it</h2>
+<p>The script (<code>run_test.py</code>), the site register with robots.txt checks, and the saved pages are in my GitHub repository. Run <code>python run_test.py --dry-run</code> to see the plan before you spend any credits.</p>
+</main></body></html>
