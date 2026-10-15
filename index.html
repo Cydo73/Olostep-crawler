@@ -22,9 +22,9 @@ pre.mermaid{background:transparent;text-align:center}
 code{font:0.9em Consolas,Menlo,monospace;background:var(--code);padding:1px 4px;border-radius:3px}
 </style></head><body><main>
 <h1>I crawled five documentation sites with Olostep. Here is what came back.</h1>
-<div class="by">Mumpe Cydrone, Kampala, Uganda. Run on 11 October 2026 on the free tier. An independent test, with no affiliation to any site tested.</div>
+<div class="by">Mumpe Cydrone, Kampala, Uganda. Run on 11 October 2026 on the free tier, with vLLM, Fabric and Snyk rerun on 15 October 2026. An independent test, with no affiliation to any site tested.</div>
 
-<div class="box"><strong>In short.</strong> Olostep returned Markdown for the pages I requested, and fetching it cost no extra credits. The weak spot was finding the pages. On two sites it spent its page limit on raw source files and duplicate copies, and on one site the same settings returned 9 pages in one run and 1 page in the next.</div>
+<div class="box"><strong>In short.</strong> On 11 October, Olostep returned Markdown for the pages I requested, and fetching it cost no extra credits. The weak spot was finding the pages: vLLM returned 1 of 63, and two sites spent their page limit on raw source files and duplicate copies. When I reran on 15 October, vLLM returned 59 real pages in each of two runs. Fabric and Snyk still lose five page slots each to raw and duplicate files. Code blocks are the other weak spot. On my own Sphinx site, 7 of 203 survived.</div>
 
 <h2>What I wanted to find out</h2>
 <p>AI agents and search tools read documentation as Markdown. If a crawl skips pages or mangles code, the model reads a damaged copy of the docs. I wanted to know how much of a real documentation site survives a crawl.</p>
@@ -60,35 +60,48 @@ F --> G[Scores and CSV files]
 
 <h2>Results</h2>
 <h3 style="font:600 1rem Arial,Helvetica,sans-serif">Did it find the pages?</h3>
-<svg viewBox="0 0 680 270" role="img" aria-label="Distinct real pages returned versus pages expected, per site" class="chart">
-<text x="0" y="28" class="lab">Fabric</text>
-<rect x="150" y="14" width="300" height="20" class="bg"/>
-<rect x="150" y="14" width="205" height="20" class="fg"/>
-<text x="462" y="28" class="val">13 of 19</text>
-<text x="150" y="50" class="note">plus 6 raw source files</text>
-<text x="0" y="78" class="lab">Lugha (mine)</text>
-<rect x="150" y="64" width="300" height="20" class="bg"/>
-<rect x="150" y="64" width="262" height="20" class="fg"/>
-<text x="462" y="78" class="val">49 of 56</text>
-<text x="150" y="100" class="note">errors page missing in all 7 languages</text>
-<text x="0" y="128" class="lab">Slack Block Kit</text>
-<rect x="150" y="114" width="300" height="20" class="bg"/>
-<rect x="150" y="114" width="300" height="20" class="fg"/>
-<text x="462" y="128" class="val">81 of 81</text>
-<text x="0" y="178" class="lab">vLLM features</text>
-<rect x="150" y="164" width="300" height="20" class="bg"/>
-<rect x="150" y="164" width="5" height="20" class="fg"/>
-<text x="462" y="178" class="val">1 of 63</text>
-<text x="150" y="200" class="note">an earlier run returned 9</text>
-<text x="0" y="228" class="lab">Snyk CLI commands</text>
-<rect x="150" y="214" width="300" height="20" class="bg"/>
-<rect x="150" y="214" width="263" height="20" class="fg"/>
-<text x="462" y="228" class="val">36 of 41</text>
-<text x="150" y="250" class="note">plus 5 .md duplicates</text>
+<svg viewBox="0 0 680 314" role="img" aria-label="Distinct real pages returned versus pages expected, per site, for the 11 October and 15 October runs" class="chart">
+<text x="0" y="23" class="lab">Fabric</text>
+<rect x="150" y="10" width="300" height="16" class="bg"/>
+<rect x="150" y="10" width="205" height="16" class="fg2"/>
+<text x="462" y="23" class="val">11 Oct: 13 of 19</text>
+<rect x="150" y="30" width="300" height="16" class="bg"/>
+<rect x="150" y="30" width="221" height="16" class="fg"/>
+<text x="462" y="43" class="val">15 Oct: 14 of 19</text>
+<text x="150" y="60" class="note">plus 6 raw source files, then 5</text>
+<text x="0" y="95" class="lab">Lugha (mine)</text>
+<rect x="150" y="82" width="300" height="16" class="bg"/>
+<rect x="150" y="82" width="262" height="16" class="fg2"/>
+<text x="462" y="95" class="val">11 Oct: 49 of 56</text>
+<text x="150" y="112" class="note">errors page missing in all 7 languages</text>
+<text x="0" y="147" class="lab">Slack Block Kit</text>
+<rect x="150" y="134" width="300" height="16" class="bg"/>
+<rect x="150" y="134" width="300" height="16" class="fg2"/>
+<text x="462" y="147" class="val">11 Oct: 81 of 81</text>
+<text x="0" y="183" class="lab">vLLM features</text>
+<rect x="150" y="170" width="300" height="16" class="bg"/>
+<rect x="150" y="170" width="5" height="16" class="fg2"/>
+<text x="462" y="183" class="val">11 Oct: 1 of 63</text>
+<rect x="150" y="190" width="300" height="16" class="bg"/>
+<rect x="150" y="190" width="281" height="16" class="fg"/>
+<text x="462" y="203" class="val">15 Oct: 59 of 63</text>
+<text x="150" y="220" class="note">15 Oct: two runs, 59 real pages each, plus 4 search addresses</text>
+<text x="0" y="255" class="lab">Snyk CLI commands</text>
+<rect x="150" y="242" width="300" height="16" class="bg"/>
+<rect x="150" y="242" width="263" height="16" class="fg2"/>
+<text x="462" y="255" class="val">11 Oct: 36 of 41</text>
+<rect x="150" y="262" width="300" height="16" class="bg"/>
+<rect x="150" y="262" width="263" height="16" class="fg"/>
+<text x="462" y="275" class="val">15 Oct: 36 of 41</text>
+<text x="150" y="292" class="note">plus 5 .md copies both times</text>
 </svg>
-<p class="cap">Distinct real pages returned, against pages expected. Raw source files and duplicate copies are not counted as real pages.</p>
-<p>Slack was complete: 81 of 81. Fabric returned 13 of 19, and the six it missed were api/config, api/executor, api/testing, api/transfer, concepts/networking and upgrading. The crawl had spent six of its 19 credits on raw <code>.rst.txt</code> source files, exactly the size of the gap. Snyk did the same with five <code>.md</code> copies of pages it already had. Five real pages never arrived.</p>
-<p>Lugha returned 49 of 56. The errors page is missing in all seven languages, which suggests one cause, not seven. vLLM returned 1 page on the full run.</p>
+<p class="cap">Distinct real pages returned, against pages expected. Grey bars are 11 October, teal bars are 15 October. Raw source files, duplicate copies and search addresses are not counted as real pages.</p>
+<p>On 11 October, Slack was complete: 81 of 81. Fabric returned 13 of 19, and the six it missed were api/config, api/executor, api/testing, api/transfer, concepts/networking and upgrading. The crawl had spent six of its 19 credits on raw <code>.rst.txt</code> source files, exactly the size of the gap. Snyk did the same with five <code>.md</code> copies of pages it already had. Five real pages never arrived. Lugha returned 49 of 56, and the errors page is missing in all seven languages, which suggests one cause, not seven.</p>
+<p>On 15 October I reran vLLM, Fabric and Snyk, after Olostep said the issues on those three sites should be fixed. I used the same start addresses and the same limits.</p>
+<p><strong>vLLM changed the most.</strong> It went from 1 page to 59 real pages. Both runs listed 63 pages, and the other 4 in each were search addresses ending in <code>?q=</code>. The two runs shared 56 of their 59 pages.</p>
+<p><strong>Fabric improved by one page.</strong> It returned 14 real pages plus 5 raw source files, against 13 plus 6. Five real pages are still missing: api/config, api/transfer, concepts/authentication, concepts/networking and upgrading. Two pages missed on 11 October arrived this time (api/executor and api/testing), and one that arrived on 11 October did not (concepts/authentication). Pooling both runs gives 15 of 19.</p>
+<p><strong>Snyk did not change.</strong> It returned 36 real pages plus 5 <code>.md</code> copies, exactly as before. But only 31 of the 36 were the same pages, and the two runs together cover all 41.</p>
+<p>So a count can stay the same while the set of pages changes. A single run can mislead.</p>
 
 <h3 style="font:600 1rem Arial,Helvetica,sans-serif">Did the structure survive?</h3>
 <svg viewBox="0 0 680 230" role="img" aria-label="Share of code blocks and internal links kept, per site" class="chart">
@@ -113,17 +126,22 @@ F --> G[Scores and CSV files]
 <rect x="150" y="158" width="300" height="18" class="bg"/>
 <rect x="150" y="158" width="151" height="18" class="fg2"/>
 <text x="462" y="171" class="val">links 50.2%</text>
-<text x="150" y="222" class="note">vLLM (1 page returned) and Snyk are left out of this chart.</text>
+<text x="150" y="222" class="note">11 October. vLLM and Snyk are left out, see the table and the caveats below.</text>
 </svg>
-<p class="cap">Share of code blocks and internal links in the original page that the script found again in the Markdown.</p>
+<p class="cap">Share of code blocks and internal links in the original page that the script found again in the Markdown, 11 October.</p>
 <div class="scroll"><table>
-<tr><th>Site</th><th>Code blocks kept</th><th>Tables kept</th><th>Links kept</th></tr>
-<tr><td>Fabric</td><td>31.2%</td><td>none in sample</td><td>100%</td></tr>
-<tr><td>Lugha</td><td>3.4%</td><td>0.0%</td><td>100%</td></tr>
-<tr><td>Slack</td><td>80.2%</td><td>1.0%</td><td>50.2%</td></tr>
-<tr><td>vLLM</td><td>none in sample</td><td>0.0%</td><td>100% (1 page)</td></tr>
-<tr><td>Snyk</td><td>to be added</td><td>to be added</td><td>to be added</td></tr>
+<tr><th>Site</th><th>Run</th><th>Code blocks kept</th><th>Tables kept</th><th>Links kept</th></tr>
+<tr><td>Fabric</td><td>11 Oct</td><td>31.2%</td><td>none in sample</td><td>100%</td></tr>
+<tr><td>Fabric</td><td>15 Oct</td><td>33.3%</td><td>none in sample</td><td>100%</td></tr>
+<tr><td>Lugha</td><td>11 Oct</td><td>3.4%</td><td>0.0%</td><td>100%</td></tr>
+<tr><td>Slack</td><td>11 Oct</td><td>80.2%</td><td>1.0%</td><td>50.2%</td></tr>
+<tr><td>vLLM</td><td>15 Oct, run A</td><td>3.8%</td><td>0.0%</td><td>96.0%</td></tr>
+<tr><td>vLLM</td><td>15 Oct, run B</td><td>3.9%</td><td>0.0%</td><td>85.8%</td></tr>
+<tr><td>Snyk</td><td>11 Oct</td><td>100% (see caveat)</td><td>none in sample</td><td>88.0%</td></tr>
+<tr><td>Snyk</td><td>15 Oct</td><td>100% (see caveat)</td><td>none in sample</td><td>88.3%</td></tr>
 </table></div>
+<p class="cap">vLLM's 11 October run returned a single page, so it is not scored. The two Fabric figures come from different crawls with different page sets.</p>
+<p>vLLM is built with MkDocs Material, and it scored 3.8% and 3.9% on code blocks in its two runs, close to Lugha's 3.4%. I have not opened vLLM pages by hand yet, so I treat that as a signal to check, not a conclusion.</p>
 <p>These are counts from my script, not a judgement of quality, and I read them with care. The Markdown also carries the page's navigation menu and footer, which can lift link scores. Here is the top and the tail of Fabric's home page as Olostep returned it:</p>
 <pre>Welcome to Fabric's documentation![&para;](#welcome-to-fabric-s-documentation "Permalink to this headline")
 ======================================================================================================
@@ -134,19 +152,36 @@ F --> G[Scores and CSV files]
 &copy;2026 Jeff Forcier. | Powered by [Sphinx 4.3.2](http://sphinx-doc.org/) ...</pre>
 <p>Each heading carries a <code>[&para;]</code> permalink link, and the sidebar and footer come along with the content. A pipeline that wants only the article would have to strip them.</p>
 
+<h3 style="font:600 1rem Arial,Helvetica,sans-serif">Code blocks on my own site</h3>
+<p>On 11 October the HTML of my Lugha pages held 203 code blocks. The Markdown recovered 7, and none of those were fenced. To see why, I opened one page, <code>authentication.html</code>. Its HTML has 3 code blocks. In the Markdown, the same code is plain paragraphs, and every underscore has a backslash in front of it.</p>
+<pre>HTML:      Authorization: Bearer YOUR_API_KEY
+Markdown:  Authorization: Bearer YOUR\_API\_KEY
+
+HTML:      api_key = os.environ["LUGHA_API_KEY"]
+Markdown:  api\_key \= os.environ\["LUGHA\_API\_KEY"\]</pre>
+<p>A model reading that Markdown sees escaped text, not code it can copy. Inline code in backticks, such as <code>invalid_api_key</code>, came through fine, so the loss is in block code. Fabric is also built with Sphinx and kept about a third of its code blocks, so Sphinx output is not lost everywhere. I have inspected one page, not a sample, so I do not know whether the Furo theme on my site is the cause.</p>
+
+<h3 style="font:600 1rem Arial,Helvetica,sans-serif">A caveat on Snyk's 100%</h3>
+<p>On 11 October the script found 2 code blocks in the HTML of the Snyk pages, while the Markdown held 54 fenced code blocks. The script counts <code>&lt;pre&gt;</code> elements, and GitBook does not mark up most of its code that way, so the script saw almost none of it. The 100% therefore describes 2 blocks, not Snyk's code in general. I treat Snyk's code score as not measured. The method did not change on 15 October, so that 100% should be read the same way. The fix is to count GitBook's code blocks differently, and I have not done that yet.</p>
+
 <h2>Challenges and how I solved them</h2>
 <p><strong>One address, one page.</strong> Starting Fabric at <code>/en/latest/</code> returned 1 page. Starting at <code>/en/latest/index.html</code> returned 5, which was my limit. I now start every crawl from an explicit page address.</p>
-<p><strong>The same settings, different answers.</strong> vLLM returned 9 real pages with a limit of 10, then 1 page with a limit of 63. Slack returned 1 page on three attempts at a limit of 10, even from different start addresses, then all 81 at a limit of 81. I ran every site at least twice and report the spread instead of picking the best run.</p>
-<p><strong>The limit gets eaten.</strong> When the limit equals the page count, any extra file takes a real page's place. My fix is to set the limit above the expected count and exclude those paths. I have not tested that yet.</p>
+<p><strong>The same start address, different answers.</strong> On 11 October, vLLM returned 9 real pages with a limit of 10, then 1 page with a limit of 63, from the same start address. On 15 October, the same address and limit returned 59 real pages in both runs. Slack returned 1 page on three attempts at a limit of 10, even from different start addresses, then all 81 at a limit of 81. I ran every site at least twice and report the spread instead of picking the best run.</p>
+<p><strong>The limit gets eaten.</strong> When the limit equals the page count, any extra file takes a real page's place. On 15 October, Fabric and Snyk each spent 5 credits on raw source files or <code>.md</code> copies again. My fix is to set the limit above the expected count and exclude those paths. I have not tested that yet.</p>
 <p><strong>Cost.</strong> I assumed fetching the Markdown would cost credits. It did not. My dashboard fell from 489 to 448 after a 41 page run, exactly one credit per crawled page.</p>
-<p><strong>My own counter.</strong> My first scoring showed 0% of Fabric's code blocks kept. After I taught the script to count indented code and to resolve links against the final address, rescoring the same saved pages gave 36.7%. Same files, different answer. The measurement was the problem.</p>
+<p><strong>My own counter.</strong> My first scoring showed 0% of Fabric's code blocks kept. After I taught the script to count indented code and to resolve links against the final address, rescoring the same saved 10 page sample gave 36.7%. The full 19 page run, which includes 6 raw source files, scored 31.2%. Same tool, different answers. The measurement was the problem, and it is why I now say which run each number comes from.</p>
 
 <h2>Lessons learned</h2>
-<p>A full page limit is not a full crawl, so check the list of pages, not only the count. Run it twice. Test your own measuring tool before you blame the tool you are measuring. And read the pricing page, then confirm it on the dashboard.</p>
+<p>A full page limit is not a full crawl, so check the list of pages, not only the count. Run it twice, because the same count can hide a different set of pages. Test your own measuring tool before you blame the tool you are measuring. When a fix is announced, rerun and keep the old numbers next to the new ones. And read the pricing page, then confirm it on the dashboard.</p>
 
 <h2>Limits of this test</h2>
-<p>Five sites, one section from each large one, one location, one day and default settings. The counter looks at structure, not readability, and I have not hand checked a sample of pages yet. Treat the percentages as a starting point.</p>
+<p>Five sites, one section from each large one, one location, two dates and default settings. The counter looks at structure, not readability. Code detection depends on <code>&lt;pre&gt;</code> elements, which works for Sphinx and fails for GitBook. Page counts are counts, not a page by page match, except for Fabric. I have inspected one Lugha page by hand, but not yet a fixed sample across the five sites. Treat the percentages as a starting point.</p>
 
 <h2>Reproduce it</h2>
-<p>The script (<code>run_test.py</code>), the site register with robots.txt checks, and the saved pages are in my GitHub repository. Run <code>python run_test.py --dry-run</code> to see the plan before you spend any credits.</p>
-</main></body></html>
+<p>The script (<code>run_test.py</code>), the site register with robots.txt checks, the methodology and the saved pages for Lugha, Fabric and vLLM are in my GitHub repository. Slack and Snyk content is proprietary, so I kept those saved pages out and left their page lists and scores in the CSV files. The run log, with every crawl ID, is in <code>METHODOLOGY.md</code>. Run <code>python run_test.py --dry-run</code> to see the plan before you spend any credits.</p>
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.esm.min.mjs";
+mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"neutral"});
+</script>
+</body></html>
