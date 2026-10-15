@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>executor &#8212; Fabric  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="group" href="group.html" />
+    <link rel="prev" title="exceptions" href="exceptions.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="fabric-docs" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api/executor.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-fabric.executor">
+<span id="executor"></span><h1><code class="docutils literal notranslate"><span class="pre">executor</span></code><a class="headerlink" href="#module-fabric.executor" title="Permalink to this headline">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.executor.Executor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.executor.</span></span><span class="sig-name descname"><span class="pre">Executor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Collection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Config</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">core</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">ParseResult</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.executor.Executor" title="Permalink to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/executor.html#invoke.executor.Executor" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Executor</span></code></a> subclass which understands Fabric concepts.</p>
+<p>Designed to work in tandem with Fabric’s <a class="reference internal" href="tasks.html#fabric.tasks.task" title="fabric.tasks.task"><code class="xref py py-obj docutils literal notranslate"><span class="pre">&#64;task</span></code></a>/<a class="reference internal" href="tasks.html#fabric.tasks.Task" title="fabric.tasks.Task"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Task</span></code></a>, and is capable of acting on
+information stored on the resulting objects – such as default host lists.</p>
+<p>This class is written to be backwards compatible with vanilla Invoke-level
+tasks, which it simply delegates to its superclass.</p>
+<p>Please see the parent class’ <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/executor.html#invoke.executor.Executor" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">documentation</span></code></a> for
+details on most public API members and object lifecycle.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.executor.Executor.normalize_hosts">
+<span class="sig-name descname"><span class="pre">normalize_hosts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hosts</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.executor.Executor.normalize_hosts" title="Permalink to this definition">¶</a></dt>
+<dd><p>Normalize mixed host-strings-or-kwarg-dicts into kwarg dicts only.</p>
+<p>In other words, transforms data taken from the CLI (–hosts, always
+strings) or decorator arguments (may be strings or kwarg dicts) into
+kwargs suitable for creating Connection instances.</p>
+<p>Subclasses may wish to override or extend this to perform, for example,
+database or custom config file lookups (vs this default behavior, which
+is to simply assume that strings are ‘host’ kwargs).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>hosts</strong> – Potentially heterogenous list of host connection values, as per the
+<code class="docutils literal notranslate"><span class="pre">hosts</span></code> param to <a class="reference internal" href="tasks.html#fabric.tasks.task" title="fabric.tasks.task"><code class="xref py py-obj docutils literal notranslate"><span class="pre">task</span></code></a>.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Homogenous list of Connection init kwarg dicts.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.executor.Executor.parameterize">
+<span class="sig-name descname"><span class="pre">parameterize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">call</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connection_init_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.executor.Executor.parameterize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Parameterize a Call with its Context set to a per-host Connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>call</strong> – The generic <code class="xref py py-obj docutils literal notranslate"><span class="pre">Call</span></code> being parameterized.</p></li>
+<li><p><strong>connection_init_kwargs</strong> – The dict of <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> init params/kwargs to attach to the
+resulting <a class="reference internal" href="tasks.html#fabric.tasks.ConnectionCall" title="fabric.tasks.ConnectionCall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConnectionCall</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p><a class="reference internal" href="tasks.html#fabric.tasks.ConnectionCall" title="fabric.tasks.ConnectionCall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConnectionCall</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<p class="logo">
+  <a href="../index.html">
+    <img class="logo" src="../_static/logo.png" alt="Logo"/>
+    
+    <h1 class="logo logo-name">Fabric</h1>
+    
+  </a>
+</p>
+
+
+
+<p class="blurb">Pythonic remote execution</p>
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=fabric&repo=fabric&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/authentication.html">Authentication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/networking.html">Networking</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="auth.html"><code class="docutils literal notranslate"><span class="pre">auth</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="connection.html"><code class="docutils literal notranslate"><span class="pre">connection</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html"><code class="docutils literal notranslate"><span class="pre">exceptions</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">executor</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="group.html"><code class="docutils literal notranslate"><span class="pre">group</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="runners.html"><code class="docutils literal notranslate"><span class="pre">runners</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tasks.html"><code class="docutils literal notranslate"><span class="pre">tasks</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html"><code class="docutils literal notranslate"><span class="pre">testing</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer.html"><code class="docutils literal notranslate"><span class="pre">transfer</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tunnels.html"><code class="docutils literal notranslate"><span class="pre">tunnels</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html"><code class="docutils literal notranslate"><span class="pre">util</span></code></a></li>
+</ul>
+
+
+<hr />
+<ul>
+    
+    <li class="toctree-l1"><a href="https://www.fabfile.org">Main website</a></li>
+    
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+<h3 class="donation">Donate/support</h3>
+
+
+
+
+
+
+
+<p>
+Professionally-supported Fabric is available with the
+<a href="https://tidelift.com/subscription/pkg/pypi-fabric?utm_source=pypi-fabric&utm_medium=referral&utm_campaign=docs">Tidelift Subscription</a>.
+</p>
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2026 Jeff Forcier.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 4.3.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.13</a>
+      
+      |
+      <a href="../_sources/api/executor.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-18486793-1']);
+      _gaq.push(['_setDomainName', 'none']);
+      _gaq.push(['_setAllowLinker', true]);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+    
+  </body>
+</html>

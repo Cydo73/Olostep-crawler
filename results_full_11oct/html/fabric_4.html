@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>group &#8212; Fabric  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="runners" href="runners.html" />
+    <link rel="prev" title="executor" href="executor.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="fabric-docs" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api/group.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-fabric.group">
+<span id="group"></span><h1><code class="docutils literal notranslate"><span class="pre">group</span></code><a class="headerlink" href="#module-fabric.group" title="Permalink to this headline">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.group.Group">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.group.</span></span><span class="sig-name descname"><span class="pre">Group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">hosts</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group" title="Permalink to this definition">¶</a></dt>
+<dd><p>A collection of <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> objects whose API operates on its contents.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>This is a partially abstract class</strong>; you need to use one of its
+concrete subclasses (such as <a class="reference internal" href="#fabric.group.SerialGroup" title="fabric.group.SerialGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SerialGroup</span></code></a> or <a class="reference internal" href="#fabric.group.ThreadingGroup" title="fabric.group.ThreadingGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThreadingGroup</span></code></a>) or
+you’ll get <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> on most of the methods.</p>
+</div>
+<p>Most methods in this class wrap those of <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> and will accept the
+same arguments; however their return values and exception-raising behavior
+differ:</p>
+<ul class="simple">
+<li><p>Return values are dict-like objects (<a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a>) mapping
+<a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> objects to the return value for the respective connections:
+<a class="reference internal" href="#fabric.group.Group.run" title="fabric.group.Group.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group.run</span></code></a> returns a map of <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> to <a class="reference internal" href="runners.html#fabric.runners.Result" title="fabric.runners.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runners.Result</span></code></a>,
+<a class="reference internal" href="#fabric.group.Group.get" title="fabric.group.Group.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group.get</span></code></a> returns a map of <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> to <a class="reference internal" href="transfer.html#fabric.transfer.Result" title="fabric.transfer.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transfer.Result</span></code></a>, etc.</p></li>
+<li><p>If any connections encountered exceptions, a <a class="reference internal" href="exceptions.html#fabric.exceptions.GroupException" title="fabric.exceptions.GroupException"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupException</span></code></a> is raised,
+which is a thin wrapper around what would otherwise have been the
+<a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a> returned; within that wrapped <a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a>, the
+excepting connections map to the exception that was raised, in place of a
+<code class="docutils literal notranslate"><span class="pre">Result</span></code> (as no <code class="docutils literal notranslate"><span class="pre">Result</span></code> was obtained.) Any non-excepting connections
+will have a <code class="docutils literal notranslate"><span class="pre">Result</span></code> value, as normal.</p></li>
+</ul>
+<p>For example, when no exceptions occur, a session might look like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">group</span> <span class="o">=</span> <span class="n">SerialGroup</span><span class="p">(</span><span class="s1">&#39;host1&#39;</span><span class="p">,</span> <span class="s1">&#39;host2&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">group</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;this is fine&quot;</span><span class="p">)</span>
+<span class="go">{</span>
+<span class="go">    &lt;Connection host=&#39;host1&#39;&gt;: &lt;Result cmd=&#39;this is fine&#39; exited=0&gt;,</span>
+<span class="go">    &lt;Connection host=&#39;host2&#39;&gt;: &lt;Result cmd=&#39;this is fine&#39; exited=0&gt;,</span>
+<span class="go">}</span>
+</pre></div>
+</div>
+<p>With exceptions (anywhere from 1 to “all of them”), it looks like so; note
+the different exception classes, e.g. <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/exceptions.html#invoke.exceptions.UnexpectedExit" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnexpectedExit</span></code></a>
+for a completed session whose command exited poorly, versus
+<a class="reference external" href="https://docs.python.org/3/library/socket.html#socket.gaierror" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">socket.gaierror</span></code></a> for a host that had DNS problems:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">group</span> <span class="o">=</span> <span class="n">SerialGroup</span><span class="p">(</span><span class="s1">&#39;host1&#39;</span><span class="p">,</span> <span class="s1">&#39;host2&#39;</span><span class="p">,</span> <span class="s1">&#39;notahost&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">group</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;will it blend?&quot;</span><span class="p">)</span>
+<span class="go">{</span>
+<span class="go">    &lt;Connection host=&#39;host1&#39;&gt;: &lt;Result cmd=&#39;will it blend?&#39; exited=0&gt;,</span>
+<span class="go">    &lt;Connection host=&#39;host2&#39;&gt;: &lt;UnexpectedExit: cmd=&#39;...&#39; exited=1&gt;,</span>
+<span class="go">    &lt;Connection host=&#39;notahost&#39;&gt;: gaierror(...),</span>
+<span class="go">}</span>
+</pre></div>
+</div>
+<p>As with <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a>, <a class="reference internal" href="#fabric.group.Group" title="fabric.group.Group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group</span></code></a> objects may be used as context managers,
+which will automatically <a class="reference internal" href="#fabric.group.Group.close" title="fabric.group.Group.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a> the object on block exit.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.4: </span>Added context manager behavior.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">hosts</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.__init__" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a group of connections from one or more shorthand host strings.</p>
+<p>See <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> for details on the format of these strings - they
+will be used as the first positional argument of <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a>
+constructors.</p>
+<p>Any keyword arguments given will be forwarded directly to those
+<a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> constructors as well. For example, to get a serially
+executing group object that connects to <code class="docutils literal notranslate"><span class="pre">admin&#64;host1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">admin&#64;host2</span></code> and <code class="docutils literal notranslate"><span class="pre">admin&#64;host3</span></code>, and forwards your SSH agent too:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">group</span> <span class="o">=</span> <span class="n">SerialGroup</span><span class="p">(</span>
+    <span class="s2">&quot;host1&quot;</span><span class="p">,</span> <span class="s2">&quot;host2&quot;</span><span class="p">,</span> <span class="s2">&quot;host3&quot;</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="s2">&quot;admin&quot;</span><span class="p">,</span> <span class="n">forward_agent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.3: </span>Added <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> (was previously only <code class="docutils literal notranslate"><span class="pre">*hosts</span></code>).</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.group.Group.__weakref__">
+<span class="sig-name descname"><span class="pre">__weakref__</span></span><a class="headerlink" href="#fabric.group.Group.__weakref__" title="Permalink to this definition">¶</a></dt>
+<dd><p>list of weak references to the object (if defined)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.close" title="Permalink to this definition">¶</a></dt>
+<dd><p>Executes <a class="reference internal" href="connection.html#fabric.connection.Connection.close" title="fabric.connection.Connection.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.close</span></code></a> on all member <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connections</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.from_connections">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_connections</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connections</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.from_connections" title="Permalink to this definition">¶</a></dt>
+<dd><p>Alternate constructor accepting <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> objects.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.get" title="Permalink to this definition">¶</a></dt>
+<dd><p>Executes <a class="reference internal" href="connection.html#fabric.connection.Connection.get" title="fabric.connection.Connection.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.get</span></code></a> on all member <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connections</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method changes some behaviors over e.g. directly calling
+<a class="reference internal" href="connection.html#fabric.connection.Connection.get" title="fabric.connection.Connection.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.get</span></code></a> on a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop of connections; the biggest is
+that the implied default value for the <code class="docutils literal notranslate"><span class="pre">local</span></code> parameter is
+<code class="docutils literal notranslate"><span class="pre">&quot;{host}/&quot;</span></code>, which triggers use of local path parameterization
+based on each connection’s target hostname.</p>
+<p>Thus, unless you override <code class="docutils literal notranslate"><span class="pre">local</span></code> yourself, a copy of the
+downloaded file will be stored in (relative) directories named
+after each host in the group.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Using file-like objects as the <code class="docutils literal notranslate"><span class="pre">local</span></code> argument is not currently
+supported, as it would be equivalent to supplying that same object
+to a series of individual <code class="docutils literal notranslate"><span class="pre">get()</span></code> calls.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>a <a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a> whose values are <a class="reference internal" href="transfer.html#fabric.transfer.Result" title="fabric.transfer.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transfer.Result</span></code></a> instances.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.6.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.put">
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.put" title="Permalink to this definition">¶</a></dt>
+<dd><p>Executes <a class="reference internal" href="connection.html#fabric.connection.Connection.put" title="fabric.connection.Connection.put"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.put</span></code></a> on all member <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connections</span></code></a>.</p>
+<p>This is a straightforward application: aside from whatever the concrete
+group subclass does for concurrency or lack thereof, the effective
+result is like running a loop over the connections and calling their
+<code class="docutils literal notranslate"><span class="pre">put</span></code> method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>a <a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a> whose values are <a class="reference internal" href="transfer.html#fabric.transfer.Result" title="fabric.transfer.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transfer.Result</span></code></a> instances.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.6.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.run" title="Permalink to this definition">¶</a></dt>
+<dd><p>Executes <a class="reference internal" href="connection.html#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.run</span></code></a> on all member <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connections</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>a <a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a>.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.group.Group.sudo">
+<span class="sig-name descname"><span class="pre">sudo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.Group.sudo" title="Permalink to this definition">¶</a></dt>
+<dd><p>Executes <a class="reference internal" href="connection.html#fabric.connection.Connection.sudo" title="fabric.connection.Connection.sudo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.sudo</span></code></a> on all member <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connections</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>a <a class="reference internal" href="#fabric.group.GroupResult" title="fabric.group.GroupResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupResult</span></code></a>.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.6.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.group.GroupResult">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.group.</span></span><span class="sig-name descname"><span class="pre">GroupResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.GroupResult" title="Permalink to this definition">¶</a></dt>
+<dd><p>Collection of results and/or exceptions arising from <a class="reference internal" href="#fabric.group.Group" title="fabric.group.Group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group</span></code></a> methods.</p>
+<p>Acts like a dict, but adds a couple convenience methods, to wit:</p>
+<ul class="simple">
+<li><p>Keys are the individual <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> objects from within the <a class="reference internal" href="#fabric.group.Group" title="fabric.group.Group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group</span></code></a>.</p></li>
+<li><p>Values are either return values / results from the called method (e.g.
+<a class="reference internal" href="runners.html#fabric.runners.Result" title="fabric.runners.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runners.Result</span></code></a> objects), <em>or</em> an exception object, if one prevented
+the method from returning.</p></li>
+<li><p>Subclasses <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code></a>, so has all dict methods.</p></li>
+<li><p>Has <a class="reference internal" href="#fabric.group.GroupResult.succeeded" title="fabric.group.GroupResult.succeeded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">succeeded</span></code></a> and <a class="reference internal" href="#fabric.group.GroupResult.failed" title="fabric.group.GroupResult.failed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">failed</span></code></a> attributes containing sub-dicts limited to
+just those key/value pairs that succeeded or encountered exceptions,
+respectively.</p>
+<ul>
+<li><p>Of note, these attributes allow high level logic, e.g. <code class="docutils literal notranslate"><span class="pre">if</span>
+<span class="pre">mygroup.run('command').failed</span></code> and so forth.</p></li>
+</ul>
+</li>
+</ul>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.group.GroupResult.__weakref__">
+<span class="sig-name descname"><span class="pre">__weakref__</span></span><a class="headerlink" href="#fabric.group.GroupResult.__weakref__" title="Permalink to this definition">¶</a></dt>
+<dd><p>list of weak references to the object (if defined)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fabric.group.GroupResult.failed">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#fabric.group.GroupResult.failed" title="Permalink to this definition">¶</a></dt>
+<dd><p>A sub-dict containing only failed results.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fabric.group.GroupResult.succeeded">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">succeeded</span></span><a class="headerlink" href="#fabric.group.GroupResult.succeeded" title="Permalink to this definition">¶</a></dt>
+<dd><p>A sub-dict containing only successful results.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.group.SerialGroup">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.group.</span></span><span class="sig-name descname"><span class="pre">SerialGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">hosts</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.SerialGroup" title="Permalink to this definition">¶</a></dt>
+<dd><p>Subclass of <a class="reference internal" href="#fabric.group.Group" title="fabric.group.Group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group</span></code></a> which executes in simple, serial fashion.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.group.ThreadingGroup">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.group.</span></span><span class="sig-name descname"><span class="pre">ThreadingGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">hosts</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.group.ThreadingGroup" title="Permalink to this definition">¶</a></dt>
+<dd><p>Subclass of <a class="reference internal" href="#fabric.group.Group" title="fabric.group.Group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Group</span></code></a> which uses threading to execute concurrently.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<p class="logo">
+  <a href="../index.html">
+    <img class="logo" src="../_static/logo.png" alt="Logo"/>
+    
+    <h1 class="logo logo-name">Fabric</h1>
+    
+  </a>
+</p>
+
+
+
+<p class="blurb">Pythonic remote execution</p>
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=fabric&repo=fabric&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/authentication.html">Authentication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/networking.html">Networking</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="auth.html"><code class="docutils literal notranslate"><span class="pre">auth</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="connection.html"><code class="docutils literal notranslate"><span class="pre">connection</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html"><code class="docutils literal notranslate"><span class="pre">exceptions</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="executor.html"><code class="docutils literal notranslate"><span class="pre">executor</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">group</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="runners.html"><code class="docutils literal notranslate"><span class="pre">runners</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tasks.html"><code class="docutils literal notranslate"><span class="pre">tasks</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html"><code class="docutils literal notranslate"><span class="pre">testing</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer.html"><code class="docutils literal notranslate"><span class="pre">transfer</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tunnels.html"><code class="docutils literal notranslate"><span class="pre">tunnels</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html"><code class="docutils literal notranslate"><span class="pre">util</span></code></a></li>
+</ul>
+
+
+<hr />
+<ul>
+    
+    <li class="toctree-l1"><a href="https://www.fabfile.org">Main website</a></li>
+    
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+<h3 class="donation">Donate/support</h3>
+
+
+
+
+
+
+
+<p>
+Professionally-supported Fabric is available with the
+<a href="https://tidelift.com/subscription/pkg/pypi-fabric?utm_source=pypi-fabric&utm_medium=referral&utm_campaign=docs">Tidelift Subscription</a>.
+</p>
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2026 Jeff Forcier.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 4.3.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.13</a>
+      
+      |
+      <a href="../_sources/api/group.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-18486793-1']);
+      _gaq.push(['_setDomainName', 'none']);
+      _gaq.push(['_setAllowLinker', true]);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+    
+  </body>
+</html>

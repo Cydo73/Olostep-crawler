@@ -1,0 +1,5 @@
+OLOSTEP_API_KEY.txt
+results*/slack_*
+results*/html/slack_*
+results*/snyk_*
+results*/html/snyk_*

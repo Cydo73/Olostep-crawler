@@ -1,0 +1,2 @@
+site,tool,page_cap,pages_returned,junk_query_urls,coverage_vs_cap_pct,code_blocks_kept_pct,tables_kept_pct,links_kept_pct,crawl_credits,seconds
+vllm,MkDocs Material,63,63,4,100.0,3.9,0.0,85.8,63,299

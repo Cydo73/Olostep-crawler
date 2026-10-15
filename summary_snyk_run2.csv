@@ -1,0 +1,2 @@
+site,tool,page_cap,pages_returned,junk_query_urls,coverage_vs_cap_pct,code_blocks_kept_pct,tables_kept_pct,links_kept_pct,crawl_credits,seconds
+snyk,GitBook,41,41,0,100.0,100.0,,88.3,41,196

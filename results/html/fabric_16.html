@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>connection &#8212; Fabric  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="exceptions" href="exceptions.html" />
+    <link rel="prev" title="config" href="config.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="fabric-docs" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api/connection.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-fabric.connection">
+<span id="connection"></span><h1><code class="docutils literal notranslate"><span class="pre">connection</span></code><a class="headerlink" href="#module-fabric.connection" title="Permalink to this headline">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.connection.Connection">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.connection.</span></span><span class="sig-name descname"><span class="pre">Connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward_agent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connect_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connect_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inline_ssh_env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remainder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection" title="Permalink to this definition">¶</a></dt>
+<dd><p>A connection to an SSH daemon, with methods for commands and file transfer.</p>
+<p><strong>Basics</strong></p>
+<p>This class inherits from Invoke’s <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/context.html#invoke.context.Context" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Context</span></code></a>, as it is a
+context within which commands, tasks etc can operate. It also encapsulates
+a Paramiko <a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient</span></code></a> instance, performing useful high
+level operations with that <a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient</span></code></a> and
+<a class="reference external" href="https://docs.paramiko.org/en/latest/api/channel.html#paramiko.channel.Channel" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Channel</span></code></a> instances generated from it.</p>
+<div class="admonition note" id="connect-kwargs">
+<p class="admonition-title">Note</p>
+<p>Many SSH specific options – such as specifying private keys and
+passphrases, timeouts, disabling SSH agents, etc – are handled
+directly by Paramiko and should be specified via the
+<a class="reference internal" href="#connect-kwargs-arg"><span class="std std-ref">connect_kwargs argument</span></a> of the constructor.</p>
+</div>
+<p><strong>Lifecycle</strong></p>
+<p><a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> has a basic “<a class="reference internal" href="#fabric.connection.Connection.__init__" title="fabric.connection.Connection.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create</span></code></a>, <a class="reference internal" href="#fabric.connection.Connection.open" title="fabric.connection.Connection.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connect/open</span></code></a>, <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">do</span>
+<span class="pre">work</span></code></a>, <a class="reference internal" href="#fabric.connection.Connection.close" title="fabric.connection.Connection.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">disconnect/close</span></code></a>” lifecycle:</p>
+<ul>
+<li><p><a class="reference internal" href="#fabric.connection.Connection.__init__" title="fabric.connection.Connection.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Instantiation</span></code></a> imprints the object with its connection
+parameters (but does <strong>not</strong> actually initiate the network connection).</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>An alternate constructor exists for users <a class="reference external" href="https://www.fabfile.org/upgrading.html#from-v1" title="(in Fabric)"><span class="xref std std-ref">upgrading piecemeal
+from Fabric 1</span></a>: <a class="reference internal" href="#fabric.connection.Connection.from_v1" title="fabric.connection.Connection.from_v1"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_v1</span></code></a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Methods like <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>, <a class="reference internal" href="#fabric.connection.Connection.get" title="fabric.connection.Connection.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get</span></code></a> etc automatically trigger a call to
+<a class="reference internal" href="#fabric.connection.Connection.open" title="fabric.connection.Connection.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a> if the connection is not active; users may of course call <a class="reference internal" href="#fabric.connection.Connection.open" title="fabric.connection.Connection.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a>
+manually if desired.</p></li>
+<li><p>It’s best to explicitly close your connections when done using them. This
+can be accomplished by manually calling <a class="reference internal" href="#fabric.connection.Connection.close" title="fabric.connection.Connection.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a>, or by using the object
+as a contextmanager:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Connection</span><span class="p">(</span><span class="s1">&#39;host&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">c</span><span class="p">:</span>
+   <span class="n">c</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s1">&#39;command&#39;</span><span class="p">)</span>
+   <span class="n">c</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>While Fabric (and Paramiko) attempt to register connections for
+automatic garbage collection, it’s not currently safe to rely on that
+feature, as it can lead to end-of-process hangs and similar behavior.</p>
+</div>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This class rebinds <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/context.html#invoke.context.Context.run" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invoke.context.Context.run</span></code></a> to <a class="reference internal" href="#fabric.connection.Connection.local" title="fabric.connection.Connection.local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">local</span></code></a> so both
+remote and local command execution can coexist.</p>
+</div>
+<p><strong>Configuration</strong></p>
+<p>Most <a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> parameters honor <a class="reference internal" href="../concepts/configuration.html"><span class="doc">Invoke-style configuration</span></a> as well as any applicable <a class="reference internal" href="../concepts/configuration.html#connection-ssh-config"><span class="std std-ref">SSH config file
+directives</span></a>. For example, to end up with a
+connection to <code class="docutils literal notranslate"><span class="pre">admin&#64;myhost</span></code>, one could:</p>
+<ul class="simple">
+<li><p>Use any built-in config mechanism, such as <code class="docutils literal notranslate"><span class="pre">/etc/fabric.yml</span></code>,
+<code class="docutils literal notranslate"><span class="pre">~/.fabric.json</span></code>, collection-driven configuration, env vars, etc,
+stating <code class="docutils literal notranslate"><span class="pre">user:</span> <span class="pre">admin</span></code> (or <code class="docutils literal notranslate"><span class="pre">{&quot;user&quot;:</span> <span class="pre">&quot;admin&quot;}</span></code>, depending on config
+format.) Then <code class="docutils literal notranslate"><span class="pre">Connection('myhost')</span></code> would implicitly have a <code class="docutils literal notranslate"><span class="pre">user</span></code>
+of <code class="docutils literal notranslate"><span class="pre">admin</span></code>.</p></li>
+<li><p>Use an SSH config file containing <code class="docutils literal notranslate"><span class="pre">User</span> <span class="pre">admin</span></code> within any applicable
+<code class="docutils literal notranslate"><span class="pre">Host</span></code> header (<code class="docutils literal notranslate"><span class="pre">Host</span> <span class="pre">myhost</span></code>, <code class="docutils literal notranslate"><span class="pre">Host</span> <span class="pre">*</span></code>, etc.) Again,
+<code class="docutils literal notranslate"><span class="pre">Connection('myhost')</span></code> will default to an <code class="docutils literal notranslate"><span class="pre">admin</span></code> user.</p></li>
+<li><p>Leverage host-parameter shorthand (described in <a class="reference internal" href="config.html#fabric.config.Config.__init__" title="fabric.config.Config.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Config.__init__</span></code></a>), i.e.
+<code class="docutils literal notranslate"><span class="pre">Connection('admin&#64;myhost')</span></code>.</p></li>
+<li><p>Give the parameter directly: <code class="docutils literal notranslate"><span class="pre">Connection('myhost',</span> <span class="pre">user='admin')</span></code>.</p></li>
+</ul>
+<p>The same applies to agent forwarding, gateways, and so forth.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward_agent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connect_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connect_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inline_ssh_env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remainder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.__init__" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set up a new object representing a server connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – <p>the hostname (or IP address) of this connection.</p>
+<p>May include shorthand for the <code class="docutils literal notranslate"><span class="pre">user</span></code> and/or <code class="docutils literal notranslate"><span class="pre">port</span></code> parameters,
+of the form <code class="docutils literal notranslate"><span class="pre">user&#64;host</span></code>, <code class="docutils literal notranslate"><span class="pre">host:port</span></code>, or <code class="docutils literal notranslate"><span class="pre">user&#64;host:port</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to ambiguity, IPv6 host addresses are incompatible with the
+<code class="docutils literal notranslate"><span class="pre">host:port</span></code> shorthand (though <code class="docutils literal notranslate"><span class="pre">user&#64;host</span></code> will still work
+OK). In other words, the presence of &gt;1 <code class="docutils literal notranslate"><span class="pre">:</span></code> character will
+prevent any attempt to derive a shorthand port number; use the
+explicit <code class="docutils literal notranslate"><span class="pre">port</span></code> parameter instead.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">host</span></code> matches a <code class="docutils literal notranslate"><span class="pre">Host</span></code> clause in loaded SSH config
+data, and that <code class="docutils literal notranslate"><span class="pre">Host</span></code> clause contains a <code class="docutils literal notranslate"><span class="pre">Hostname</span></code>
+directive, the resulting <a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> object will behave as if
+<code class="docutils literal notranslate"><span class="pre">host</span></code> is equal to that <code class="docutils literal notranslate"><span class="pre">Hostname</span></code> value.</p>
+<p>In all cases, the original value of <code class="docutils literal notranslate"><span class="pre">host</span></code> is preserved as
+the <code class="docutils literal notranslate"><span class="pre">original_host</span></code> attribute.</p>
+<p>Thus, given SSH config like so:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Host</span> <span class="n">myalias</span>
+    <span class="n">Hostname</span> <span class="n">realhostname</span>
+</pre></div>
+</div>
+<p>a call like <code class="docutils literal notranslate"><span class="pre">Connection(host='myalias')</span></code> will result in an
+object whose <code class="docutils literal notranslate"><span class="pre">host</span></code> attribute is <code class="docutils literal notranslate"><span class="pre">realhostname</span></code>, and whose
+<code class="docutils literal notranslate"><span class="pre">original_host</span></code> attribute is <code class="docutils literal notranslate"><span class="pre">myalias</span></code>.</p>
+</div>
+</p></li>
+<li><p><strong>user</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – the login user for the remote connection. Defaults to
+<code class="docutils literal notranslate"><span class="pre">config.user</span></code>.</p></li>
+<li><p><strong>port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – the remote port. Defaults to <code class="docutils literal notranslate"><span class="pre">config.port</span></code>.</p></li>
+<li><p><strong>config</strong> – <p>configuration settings to use when executing methods on this
+<a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> (e.g. default SSH port and so forth).</p>
+<p>Should be a <a class="reference internal" href="config.html#fabric.config.Config" title="fabric.config.Config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Config</span></code></a> or an <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/config.html#invoke.config.Config" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invoke.config.Config</span></code></a>
+(which will be turned into a <a class="reference internal" href="config.html#fabric.config.Config" title="fabric.config.Config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Config</span></code></a>).</p>
+<p>Default is an anonymous <a class="reference internal" href="config.html#fabric.config.Config" title="fabric.config.Config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Config</span></code></a> object.</p>
+</p></li>
+<li><p><strong>gateway</strong> – <p>An object to use as a proxy or gateway for this connection.</p>
+<p>This parameter accepts one of the following:</p>
+<ul>
+<li><p>another <a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> (for a <code class="docutils literal notranslate"><span class="pre">ProxyJump</span></code> style gateway);</p></li>
+<li><p>a shell command string (for a <code class="docutils literal notranslate"><span class="pre">ProxyCommand</span></code> style style
+gateway).</p></li>
+</ul>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>, meaning no gatewaying will occur (unless
+otherwise configured; if one wants to override a configured gateway
+at runtime, specify <code class="docutils literal notranslate"><span class="pre">gateway=False</span></code>.)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../concepts/networking.html#ssh-gateways"><span class="std std-ref">SSH connection gateways</span></a></p>
+</div>
+</p></li>
+<li><p><strong>forward_agent</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – <p>Whether to enable SSH agent forwarding.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">config.forward_agent</span></code>.</p>
+</p></li>
+<li><p><strong>connect_timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – <p>Connection timeout, in seconds.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">config.timeouts.connect</span></code>.</p>
+</p></li>
+<li><p><strong>connect_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a>) – <span class="target" id="connect-kwargs-arg"></span><p>Keyword arguments handed verbatim to
+<a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient.connect" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient.connect</span></code></a> (when
+<a class="reference internal" href="#fabric.connection.Connection.open" title="fabric.connection.Connection.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a> is called).</p>
+<p><a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> tries not to grow additional settings/kwargs of its
+own unless it is adding value of some kind; thus,
+<code class="docutils literal notranslate"><span class="pre">connect_kwargs</span></code> is currently the right place to hand in paramiko
+connection parameters such as <code class="docutils literal notranslate"><span class="pre">pkey</span></code> or <code class="docutils literal notranslate"><span class="pre">key_filename</span></code>. For
+example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">Connection</span><span class="p">(</span>
+    <span class="n">host</span><span class="o">=</span><span class="s2">&quot;hostname&quot;</span><span class="p">,</span>
+    <span class="n">user</span><span class="o">=</span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
+    <span class="n">connect_kwargs</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;key_filename&quot;</span><span class="p">:</span> <span class="s2">&quot;/home/myuser/.ssh/private.key&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">config.connect_kwargs</span></code>.</p>
+</p></li>
+<li><p><strong>inline_ssh_env</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – <p>Whether to send environment variables “inline” as prefixes in front
+of command strings (<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">VARNAME=value</span> <span class="pre">&amp;&amp;</span> <span class="pre">mycommand</span> <span class="pre">here</span></code>;
+this is the default behavior), or submit them through the SSH
+protocol itself.</p>
+<p>In Fabric 2.x this defaulted to <code class="docutils literal notranslate"><span class="pre">False</span></code> (try using the protocol
+behavior), but in 3.x it changed to <code class="docutils literal notranslate"><span class="pre">True</span></code> due to the simple fact
+that most remote servers are deployed with a restricted
+<code class="docutils literal notranslate"><span class="pre">AcceptEnv</span></code> setting, making use of the protocol approach
+non-viable.</p>
+<p>The actual default value is the value of the <code class="docutils literal notranslate"><span class="pre">inline_ssh_env</span></code>
+<a class="reference internal" href="../concepts/configuration.html#default-values"><span class="std std-ref">configuration value</span></a> (which, as above,
+currently defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This functionality does <strong>not</strong> currently perform any shell
+escaping on your behalf! Be careful when using nontrivial
+values, and note that you can put in your own quoting,
+backslashing etc if desired.</p>
+<p>Consider using a different approach (such as actual
+remote shell scripts) if you run into too many issues here.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When serializing into prefixed <code class="docutils literal notranslate"><span class="pre">FOO=bar</span></code> format, we apply the
+builtin <a class="reference external" href="https://docs.python.org/3/library/functions.html#sorted" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sorted</span></code></a> function to the env dictionary’s keys, to
+remove what would otherwise be ambiguous/arbitrary ordering.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This setting has no bearing on <em>local</em> shell commands; it only
+affects remote commands, and thus, methods like <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a> and
+<a class="reference internal" href="#fabric.connection.Connection.sudo" title="fabric.connection.Connection.sudo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sudo</span></code></a>.</p>
+</div>
+</p></li>
+<li><p><strong>remainder</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – Mirrors the same parameter from <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/context.html#invoke.context.Context" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invoke.context.Context</span></code></a> - is a
+method of informing called tasks that the CLI parser saw an
+explicitly marked “don’t parse me” segment of text. See
+<span class="xref std std-ref">remainder</span>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – if user or port values are given via both <code class="docutils literal notranslate"><span class="pre">host</span></code> shorthand <em>and</em>
+their own arguments. (We <a class="reference external" href="http://zen-of-python.info/in-the-face-of-ambiguity-refuse-the-temptation-to-guess.html#12">refuse the temptation to guess</a>).</p>
+</dd>
+</dl>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.3: </span>Added the <code class="docutils literal notranslate"><span class="pre">inline_ssh_env</span></code> parameter.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.0: </span><code class="docutils literal notranslate"><span class="pre">inline_ssh_env</span></code> still defaults to the config value, but said
+config value has now changed and defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>, not
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.close" title="Permalink to this definition">¶</a></dt>
+<dd><p>Terminate the network connection to the remote end, if open.</p>
+<p>If any SFTP sessions are open, they will also be closed.</p>
+<p>If no connection or SFTP session is open, this method does nothing.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.0: </span>Now closes SFTP sessions too (2.x required manually doing so).</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.connect_kwargs">
+<span class="sig-name descname"><span class="pre">connect_kwargs</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.connect_kwargs" title="Permalink to this definition">¶</a></dt>
+<dd><p>Keyword arguments given to <a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient.connect" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paramiko.client.SSHClient.connect</span></code></a> when
+<a class="reference internal" href="#fabric.connection.Connection.open" title="fabric.connection.Connection.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a> is called.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.connect_timeout">
+<span class="sig-name descname"><span class="pre">connect_timeout</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.connect_timeout" title="Permalink to this definition">¶</a></dt>
+<dd><p>Connection timeout</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.forward_agent">
+<span class="sig-name descname"><span class="pre">forward_agent</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.forward_agent" title="Permalink to this definition">¶</a></dt>
+<dd><p>Whether agent forwarding is enabled.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.forward_local">
+<span class="sig-name descname"><span class="pre">forward_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local_port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote_port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote_host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'localhost'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'localhost'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.forward_local" title="Permalink to this definition">¶</a></dt>
+<dd><p>Open a tunnel connecting <code class="docutils literal notranslate"><span class="pre">local_port</span></code> to the server’s environment.</p>
+<p>For example, say you want to connect to a remote PostgreSQL database
+which is locked down and only accessible via the system it’s running
+on. You have SSH access to this server, so you can temporarily make
+port 5432 on your local system act like port 5432 on the server:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">psycopg2</span>
+<span class="kn">from</span> <span class="nn">fabric</span> <span class="kn">import</span> <span class="n">Connection</span>
+
+<span class="k">with</span> <span class="n">Connection</span><span class="p">(</span><span class="s1">&#39;my-db-server&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">forward_local</span><span class="p">(</span><span class="mi">5432</span><span class="p">):</span>
+    <span class="n">db</span> <span class="o">=</span> <span class="n">psycopg2</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+        <span class="n">host</span><span class="o">=</span><span class="s1">&#39;localhost&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">5432</span><span class="p">,</span> <span class="n">database</span><span class="o">=</span><span class="s1">&#39;mydb&#39;</span>
+    <span class="p">)</span>
+    <span class="c1"># Do things with &#39;db&#39; here</span>
+</pre></div>
+</div>
+<p>This method is analogous to using the <code class="docutils literal notranslate"><span class="pre">-L</span></code> option of OpenSSH’s
+<code class="docutils literal notranslate"><span class="pre">ssh</span></code> program.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>local_port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The local port number on which to listen.</p></li>
+<li><p><strong>remote_port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The remote port number. Defaults to the same value as
+<code class="docutils literal notranslate"><span class="pre">local_port</span></code>.</p></li>
+<li><p><strong>local_host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The local hostname/interface on which to listen. Default:
+<code class="docutils literal notranslate"><span class="pre">localhost</span></code>.</p></li>
+<li><p><strong>remote_host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The remote hostname serving the forwarded remote port. Default:
+<code class="docutils literal notranslate"><span class="pre">localhost</span></code> (i.e., the host this <a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> is connected to.)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Nothing; this method is only useful as a context manager affecting
+local operating system state.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.forward_remote">
+<span class="sig-name descname"><span class="pre">forward_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote_port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote_host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'127.0.0.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'localhost'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.forward_remote" title="Permalink to this definition">¶</a></dt>
+<dd><p>Open a tunnel connecting <code class="docutils literal notranslate"><span class="pre">remote_port</span></code> to the local environment.</p>
+<p>For example, say you’re running a daemon in development mode on your
+workstation at port 8080, and want to funnel traffic to it from a
+production or staging environment.</p>
+<p>In most situations this isn’t possible as your office/home network
+probably blocks inbound traffic. But you have SSH access to this
+server, so you can temporarily make port 8080 on that server act like
+port 8080 on your workstation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">fabric</span> <span class="kn">import</span> <span class="n">Connection</span>
+
+<span class="n">c</span> <span class="o">=</span> <span class="n">Connection</span><span class="p">(</span><span class="s1">&#39;my-remote-server&#39;</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">c</span><span class="o">.</span><span class="n">forward_remote</span><span class="p">(</span><span class="mi">8080</span><span class="p">):</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&quot;remote-data-writer --port 8080&quot;</span><span class="p">)</span>
+    <span class="c1"># Assuming remote-data-writer runs until interrupted, this will</span>
+    <span class="c1"># stay open until you Ctrl-C...</span>
+</pre></div>
+</div>
+<p>This method is analogous to using the <code class="docutils literal notranslate"><span class="pre">-R</span></code> option of OpenSSH’s
+<code class="docutils literal notranslate"><span class="pre">ssh</span></code> program.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>remote_port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The remote port number on which to listen.</p></li>
+<li><p><strong>local_port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The local port number. Defaults to the same value as
+<code class="docutils literal notranslate"><span class="pre">remote_port</span></code>.</p></li>
+<li><p><strong>local_host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The local hostname/interface the forwarded connection talks to.
+Default: <code class="docutils literal notranslate"><span class="pre">localhost</span></code>.</p></li>
+<li><p><strong>remote_host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The remote interface address to listen on when forwarding
+connections. Default: <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> (i.e. only listen on the remote
+localhost).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Nothing; this method is only useful as a context manager affecting
+local operating system state.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.from_v1">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.from_v1" title="Permalink to this definition">¶</a></dt>
+<dd><p>Alternate constructor which uses Fabric 1’s <code class="docutils literal notranslate"><span class="pre">env</span></code> dict for settings.</p>
+<p>All keyword arguments besides <code class="docutils literal notranslate"><span class="pre">env</span></code> are passed unmolested into the
+primary constructor.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Because your own config overrides will win over data from <code class="docutils literal notranslate"><span class="pre">env</span></code>,
+make sure you only set values you <em>intend</em> to change from your v1
+environment!</p>
+</div>
+<p>For details on exactly which <code class="docutils literal notranslate"><span class="pre">env</span></code> vars are imported and what they
+become in the new API, please see <a class="reference external" href="https://www.fabfile.org/upgrading.html#v1-env-var-imports" title="(in Fabric)"><span>Mapping of v1 env vars to modern API members</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>env</strong> – An explicit Fabric 1 <code class="docutils literal notranslate"><span class="pre">env</span></code> dict (technically, any
+<code class="docutils literal notranslate"><span class="pre">fabric.utils._AttributeDict</span></code> instance should work) to pull
+configuration from.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.gateway">
+<span class="sig-name descname"><span class="pre">gateway</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.gateway" title="Permalink to this definition">¶</a></dt>
+<dd><p>The gateway <a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> or <code class="docutils literal notranslate"><span class="pre">ProxyCommand</span></code> string to be used,
+if any.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.get" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get a remote file to the local filesystem or file-like object.</p>
+<p>Simply a wrapper for <a class="reference internal" href="transfer.html#fabric.transfer.Transfer.get" title="fabric.transfer.Transfer.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transfer.get</span></code></a>. Please see its documentation for
+all details.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.host">
+<span class="sig-name descname"><span class="pre">host</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.host" title="Permalink to this definition">¶</a></dt>
+<dd><p>The hostname of the target server.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.inline_ssh_env">
+<span class="sig-name descname"><span class="pre">inline_ssh_env</span></span><a class="headerlink" href="#fabric.connection.Connection.inline_ssh_env" title="Permalink to this definition">¶</a></dt>
+<dd><p>Whether to construct remote command lines with env vars prefixed
+inline.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fabric.connection.Connection.is_connected">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_connected</span></span><a class="headerlink" href="#fabric.connection.Connection.is_connected" title="Permalink to this definition">¶</a></dt>
+<dd><p>Whether or not this connection is actually open.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.local">
+<span class="sig-name descname"><span class="pre">local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.local" title="Permalink to this definition">¶</a></dt>
+<dd><p>Execute a shell command on the local system.</p>
+<p>This method is effectively a wrapper of <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/__init__.html#invoke.run" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invoke.run</span></code></a>; see its docs for
+details and call signature.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.open" title="Permalink to this definition">¶</a></dt>
+<dd><p>Initiate an SSH connection to the host/port this object is bound to.</p>
+<p>This may include activating the configured gateway connection, if one
+is set.</p>
+<p>Also saves a handle to the now-set Transport object for easier access.</p>
+<p>Various connect-time settings (and/or their corresponding <a class="reference internal" href="../concepts/configuration.html#ssh-config"><span class="std std-ref">SSH
+config options</span></a>) are utilized here in the call to
+<a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient.connect" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient.connect</span></code></a>. (For details,
+see <a class="reference internal" href="../concepts/configuration.html"><span class="doc">the configuration docs</span></a>.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The result of the internal call to <code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient.connect</span></code>, if
+performing an initial connection; <code class="docutils literal notranslate"><span class="pre">None</span></code> otherwise.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.1: </span>Now returns the inner Paramiko connect call’s return value instead
+of always returning the implicit <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.open_gateway">
+<span class="sig-name descname"><span class="pre">open_gateway</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.open_gateway" title="Permalink to this definition">¶</a></dt>
+<dd><p>Obtain a socket-like object from <a class="reference internal" href="#fabric.connection.Connection.gateway" title="fabric.connection.Connection.gateway"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gateway</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>A <code class="docutils literal notranslate"><span class="pre">direct-tcpip</span></code> <a class="reference external" href="https://docs.paramiko.org/en/latest/api/channel.html#paramiko.channel.Channel" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paramiko.channel.Channel</span></code></a>, if <a class="reference internal" href="#fabric.connection.Connection.gateway" title="fabric.connection.Connection.gateway"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gateway</span></code></a> was a
+<a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a>; or a <a class="reference external" href="https://docs.paramiko.org/en/latest/api/proxy.html#paramiko.proxy.ProxyCommand" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProxyCommand</span></code></a>, if <a class="reference internal" href="#fabric.connection.Connection.gateway" title="fabric.connection.Connection.gateway"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gateway</span></code></a>
+was a string.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.port">
+<span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.port" title="Permalink to this definition">¶</a></dt>
+<dd><p>The network port to connect on.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.put">
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.put" title="Permalink to this definition">¶</a></dt>
+<dd><p>Put a local file (or file-like object) to the remote filesystem.</p>
+<p>Simply a wrapper for <a class="reference internal" href="transfer.html#fabric.transfer.Transfer.put" title="fabric.transfer.Transfer.put"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transfer.put</span></code></a>. Please see its documentation for
+all details.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.run" title="Permalink to this definition">¶</a></dt>
+<dd><p>Execute a shell command on the remote end of this connection.</p>
+<p>This method wraps an SSH-capable implementation of
+<a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/runners.html#invoke.runners.Runner.run" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invoke.runners.Runner.run</span></code></a>; see its documentation for details.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>There are a few spots where Fabric departs from Invoke’s default
+settings/behaviors; they are documented under
+<a class="reference internal" href="config.html#fabric.config.Config.global_defaults" title="fabric.config.Config.global_defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Config.global_defaults</span></code></a>.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.sftp">
+<span class="sig-name descname"><span class="pre">sftp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.sftp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a <a class="reference external" href="https://docs.paramiko.org/en/latest/api/sftp.html#paramiko.sftp_client.SFTPClient" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SFTPClient</span></code></a> object.</p>
+<p>If called more than one time, memoizes the first result; thus, any
+given <a class="reference internal" href="#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> instance will only ever have a single SFTP client,
+and state (such as that managed by
+<a class="reference external" href="https://docs.paramiko.org/en/latest/api/sftp.html#paramiko.sftp_client.SFTPClient.chdir" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chdir</span></code></a>) will be preserved.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.shell">
+<span class="sig-name descname"><span class="pre">shell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.shell" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run an interactive login shell on the remote end, as with <code class="docutils literal notranslate"><span class="pre">ssh</span></code>.</p>
+<p>This method is intended strictly for use cases where you can’t know
+what remote shell to invoke, or are connecting to a non-POSIX-server
+environment such as a network appliance or other custom SSH server.
+Nearly every other use case, including interactively-focused ones, will
+be better served by using <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a> plus an explicit remote shell command
+(eg <code class="docutils literal notranslate"><span class="pre">bash</span></code>).</p>
+<p><a class="reference internal" href="#fabric.connection.Connection.shell" title="fabric.connection.Connection.shell"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shell</span></code></a> has the following differences in behavior from <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>:</p>
+<ul>
+<li><p>It still returns a <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/runners.html#invoke.runners.Result" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Result</span></code></a> instance, but the object
+will have a less useful set of attributes than with <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a> or <a class="reference internal" href="#fabric.connection.Connection.local" title="fabric.connection.Connection.local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">local</span></code></a>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">command</span></code> will be <code class="docutils literal notranslate"><span class="pre">None</span></code>, as there is no such input argument.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stdout</span></code> will contain a full record of the session, including
+all interactive input, as that is echoed back to the user. This
+can be useful for logging but is much less so for doing
+programmatic things after the method returns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stderr</span></code> will always be empty (same as <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a> when
+<code class="docutils literal notranslate"><span class="pre">pty==True</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pty</span></code> will always be True (because one was automatically used).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exited</span></code> and similar attributes will only reflect the overall
+session, which may vary by shell or appliance but often has no
+useful relationship with the internally executed commands’ exit
+codes.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>This method behaves as if <code class="docutils literal notranslate"><span class="pre">warn</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>: even if the
+remote shell exits uncleanly, no exception will be raised.</p></li>
+<li><p>A pty is always allocated remotely, as with <code class="docutils literal notranslate"><span class="pre">pty=True</span></code> under <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">inline_env</span></code> setting is ignored, as there is no default shell
+command to add the parameters to (and no guarantee the remote end
+even is a shell!)</p></li>
+</ul>
+<p>It supports <strong>only</strong> the following kwargs, which behave identically to
+their counterparts in <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a> unless otherwise stated:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">encoding</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">env</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">in_stream</span></code> (useful in niche cases, but make sure regular <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>
+with this argument isn’t more suitable!)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replace_env</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">watchers</span></code> (note that due to pty echoing your stdin back to stdout,
+a watcher will see your input as well as program stdout!)</p></li>
+</ul>
+<p>Those keyword arguments also honor the <code class="docutils literal notranslate"><span class="pre">run.*</span></code> configuration tree, as
+in <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>/<a class="reference internal" href="#fabric.connection.Connection.sudo" title="fabric.connection.Connection.sudo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sudo</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/runners.html#invoke.runners.Result" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Result</span></code></a></p>
+</dd>
+<dt class="field-even">Raises</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/exceptions.html#invoke.exceptions.ThreadException" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThreadException</span></code></a> (if the background I/O threads
+encountered exceptions other than
+<a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/exceptions.html#invoke.exceptions.WatcherError" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WatcherError</span></code></a>).</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.7.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.ssh_config">
+<span class="sig-name descname"><span class="pre">ssh_config</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.ssh_config" title="Permalink to this definition">¶</a></dt>
+<dd><p>The per-host SSH config data, if any. (See <a class="reference internal" href="../concepts/configuration.html#ssh-config"><span class="std std-ref">Loading and using ssh_config files</span></a>.)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.connection.Connection.sudo">
+<span class="sig-name descname"><span class="pre">sudo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.connection.Connection.sudo" title="Permalink to this definition">¶</a></dt>
+<dd><p>Execute a shell command, via <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, on the remote end.</p>
+<p>This method is identical to <a class="reference external" href="https://docs.pyinvoke.org/en/latest/api/context.html#invoke.context.Context.sudo" title="(in Invoke)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invoke.context.Context.sudo</span></code></a> in every way,
+except in that – like <a class="reference internal" href="#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a> – it honors per-host/per-connection
+configuration overrides in addition to the generic/global ones. Thus,
+for example, per-host sudo passwords may be configured.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.0.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.transport">
+<span class="sig-name descname"><span class="pre">transport</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.transport" title="Permalink to this definition">¶</a></dt>
+<dd><p>A convenience handle onto the return value of
+<code class="docutils literal notranslate"><span class="pre">self.client.get_transport()</span></code> (after connection time).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.connection.Connection.user">
+<span class="sig-name descname"><span class="pre">user</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#fabric.connection.Connection.user" title="Permalink to this definition">¶</a></dt>
+<dd><p>The username this connection will use to connect to the remote end.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<p class="logo">
+  <a href="../index.html">
+    <img class="logo" src="../_static/logo.png" alt="Logo"/>
+    
+    <h1 class="logo logo-name">Fabric</h1>
+    
+  </a>
+</p>
+
+
+
+<p class="blurb">Pythonic remote execution</p>
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=fabric&repo=fabric&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/authentication.html">Authentication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/networking.html">Networking</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="auth.html"><code class="docutils literal notranslate"><span class="pre">auth</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">connection</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html"><code class="docutils literal notranslate"><span class="pre">exceptions</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="executor.html"><code class="docutils literal notranslate"><span class="pre">executor</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="group.html"><code class="docutils literal notranslate"><span class="pre">group</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="runners.html"><code class="docutils literal notranslate"><span class="pre">runners</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tasks.html"><code class="docutils literal notranslate"><span class="pre">tasks</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html"><code class="docutils literal notranslate"><span class="pre">testing</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer.html"><code class="docutils literal notranslate"><span class="pre">transfer</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tunnels.html"><code class="docutils literal notranslate"><span class="pre">tunnels</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html"><code class="docutils literal notranslate"><span class="pre">util</span></code></a></li>
+</ul>
+
+
+<hr />
+<ul>
+    
+    <li class="toctree-l1"><a href="https://www.fabfile.org">Main website</a></li>
+    
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+<h3 class="donation">Donate/support</h3>
+
+
+
+
+
+
+
+<p>
+Professionally-supported Fabric is available with the
+<a href="https://tidelift.com/subscription/pkg/pypi-fabric?utm_source=pypi-fabric&utm_medium=referral&utm_campaign=docs">Tidelift Subscription</a>.
+</p>
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2026 Jeff Forcier.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 4.3.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.13</a>
+      
+      |
+      <a href="../_sources/api/connection.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-18486793-1']);
+      _gaq.push(['_setDomainName', 'none']);
+      _gaq.push(['_setAllowLinker', true]);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+    
+  </body>
+</html>

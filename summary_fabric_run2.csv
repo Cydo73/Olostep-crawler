@@ -1,0 +1,2 @@
+site,tool,page_cap,pages_returned,junk_query_urls,coverage_vs_cap_pct,code_blocks_kept_pct,tables_kept_pct,links_kept_pct,crawl_credits,seconds
+fabric,Sphinx on Read the Docs,19,19,0,100.0,33.3,,100.0,19,98

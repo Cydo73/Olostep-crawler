@@ -1,0 +1,6 @@
+site,tool,page_cap,pages_returned,coverage_vs_cap_pct,code_blocks_kept_pct,tables_kept_pct,links_kept_pct,crawl_credits,seconds
+fabric,Sphinx on Read the Docs,10,10,100.0,0.0,,100.0,10,63
+lugha,Sphinx,10,10,100.0,0.0,0.0,100.0,10,45
+slack,Docusaurus,10,1,10.0,,,57.1,1,24
+vllm,MkDocs Material,10,10,100.0,0.0,0.0,0.3,10,73
+snyk,GitBook,10,10,100.0,,,91.3,10,79

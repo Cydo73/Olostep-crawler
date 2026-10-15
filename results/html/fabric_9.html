@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>testing &#8212; Fabric  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="transfer" href="transfer.html" />
+    <link rel="prev" title="tasks" href="tasks.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="fabric-docs" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api/testing.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="testing">
+<span id="testing-subpackage"></span><h1><code class="docutils literal notranslate"><span class="pre">testing</span></code><a class="headerlink" href="#testing" title="Permalink to this headline">¶</a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">fabric.testing</span></code> subpackage contains a handful of test helper modules:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#module-fabric.testing.base" title="fabric.testing.base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fabric.testing.base</span></code></a> which only depends on things like <code class="docutils literal notranslate"><span class="pre">mock</span></code> and is
+appropriate in just about any test paradigm;</p></li>
+<li><p><a class="reference internal" href="#module-fabric.testing.fixtures" title="fabric.testing.fixtures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fabric.testing.fixtures</span></code></a>, containing <code class="docutils literal notranslate"><span class="pre">pytest</span></code> fixtures and thus only of
+interest for users of <code class="docutils literal notranslate"><span class="pre">pytest</span></code>.</p></li>
+</ul>
+<p>All are documented below. Please note the module-level documentation which
+contains install instructions!</p>
+<section id="module-fabric.testing.base">
+<span id="testing-base"></span><h2><code class="docutils literal notranslate"><span class="pre">testing.base</span></code><a class="headerlink" href="#module-fabric.testing.base" title="Permalink to this headline">¶</a></h2>
+<p>This module contains helpers/fixtures to assist in testing Fabric-driven code.</p>
+<p>It is not intended for production use, and pulls in some test-oriented
+dependencies as needed. You can install an ‘extra’ variant of Fabric to get
+these dependencies if you aren’t already using them for your own testing
+purposes: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">fabric[testing]</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you’re using pytest for your test suite, you may be interested in
+grabbing <code class="docutils literal notranslate"><span class="pre">fabric[pytest]</span></code> instead, which encompasses the dependencies of
+both this module and the <a class="reference internal" href="#module-fabric.testing.fixtures" title="fabric.testing.fixtures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fabric.testing.fixtures</span></code></a> module, which contains
+pytest fixtures.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.testing.base.Command">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.testing.base.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">b''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">b''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">waits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.Command" title="Permalink to this definition">¶</a></dt>
+<dd><p>Data record specifying params of a command execution to mock/expect.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cmd</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – Command string to expect. If not given, no expectations about the
+command executed will be set up. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.14)"><em>bytes</em></a>) – Data yielded as remote stdout. Default: <code class="docutils literal notranslate"><span class="pre">b&quot;&quot;</span></code>.</p></li>
+<li><p><strong>err</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.14)"><em>bytes</em></a>) – Data yielded as remote stderr. Default: <code class="docutils literal notranslate"><span class="pre">b&quot;&quot;</span></code>.</p></li>
+<li><p><strong>exit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Remote exit code. Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><strong>waits</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of calls to the channel’s <code class="docutils literal notranslate"><span class="pre">exit_status_ready</span></code> that should
+return <code class="docutils literal notranslate"><span class="pre">False</span></code> before it then returns <code class="docutils literal notranslate"><span class="pre">True</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>
+(<code class="docutils literal notranslate"><span class="pre">exit_status_ready</span></code> will return <code class="docutils literal notranslate"><span class="pre">True</span></code> immediately).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.testing.base.Command.__weakref__">
+<span class="sig-name descname"><span class="pre">__weakref__</span></span><a class="headerlink" href="#fabric.testing.base.Command.__weakref__" title="Permalink to this definition">¶</a></dt>
+<dd><p>list of weak references to the object (if defined)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.Command.expect_execution">
+<span class="sig-name descname"><span class="pre">expect_execution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.Command.expect_execution" title="Permalink to this definition">¶</a></dt>
+<dd><p>Assert that the <code class="docutils literal notranslate"><span class="pre">channel</span></code> was used to run this command.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.7.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.testing.base.MockChannel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.testing.base.</span></span><span class="sig-name descname"><span class="pre">MockChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockChannel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Mock subclass that tracks state for its <code class="docutils literal notranslate"><span class="pre">recv(_stderr)?</span></code> methods.</p>
+<p>Turns out abusing function closures inside MockRemote to track this state
+only worked for 1 command per session!</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.testing.base.</span></span><span class="sig-name descname"><span class="pre">MockRemote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enable_sftp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote" title="Permalink to this definition">¶</a></dt>
+<dd><p>Class representing mocked remote SSH/SFTP state.</p>
+<p>It supports stop/start style patching (useful for doctests) but then wraps
+that in a more convenient/common contextmanager pattern (useful in most
+other situations). The latter is also leveraged by the
+<a class="reference internal" href="#module-fabric.testing.fixtures" title="fabric.testing.fixtures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fabric.testing.fixtures</span></code></a> module, recommended if you’re using pytest.</p>
+<p>Note that the <a class="reference internal" href="#fabric.testing.base.MockRemote.expect" title="fabric.testing.base.MockRemote.expect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expect</span></code></a> and <a class="reference internal" href="#fabric.testing.base.MockRemote.expect_sessions" title="fabric.testing.base.MockRemote.expect_sessions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expect_sessions</span></code></a> methods automatically call
+<a class="reference internal" href="#fabric.testing.base.MockRemote.start" title="fabric.testing.base.MockRemote.start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start</span></code></a>, so you won’t normally need to do so by hand.</p>
+<p>By default, a single anonymous/internal <a class="reference internal" href="#fabric.testing.base.Session" title="fabric.testing.base.Session"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Session</span></code></a> is created, for
+convenience (eg mocking out SSH functionality as a safety measure). Users
+requiring detailed remote session expectations can call methods like
+<a class="reference internal" href="#fabric.testing.base.MockRemote.expect" title="fabric.testing.base.MockRemote.expect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expect</span></code></a> or <a class="reference internal" href="#fabric.testing.base.MockRemote.expect_sessions" title="fabric.testing.base.MockRemote.expect_sessions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expect_sessions</span></code></a>, which wipe that anonymous Session &amp; set up a
+new one instead.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2: </span>Added the <code class="docutils literal notranslate"><span class="pre">enable_sftp</span></code> init kwarg to enable mocking both SSH and
+SFTP at the same time.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2: </span>Added contextmanager semantics to the class, so you don’t have to
+remember to call <a class="reference internal" href="#fabric.testing.base.MockRemote.safety" title="fabric.testing.base.MockRemote.safety"><code class="xref py py-obj docutils literal notranslate"><span class="pre">safety</span></code></a>/<a class="reference internal" href="#fabric.testing.base.MockRemote.stop" title="fabric.testing.base.MockRemote.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a>.</p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.__weakref__">
+<span class="sig-name descname"><span class="pre">__weakref__</span></span><a class="headerlink" href="#fabric.testing.base.MockRemote.__weakref__" title="Permalink to this definition">¶</a></dt>
+<dd><p>list of weak references to the object (if defined)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.expect">
+<span class="sig-name descname"><span class="pre">expect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote.expect" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convenience method for creating &amp; ‘expect’ing a single <a class="reference internal" href="#fabric.testing.base.Session" title="fabric.testing.base.Session"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Session</span></code></a>.</p>
+<p>Returns the single <a class="reference internal" href="#fabric.testing.base.MockChannel" title="fabric.testing.base.MockChannel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockChannel</span></code></a> yielded by that Session.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.expect_sessions">
+<span class="sig-name descname"><span class="pre">expect_sessions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">sessions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote.expect_sessions" title="Permalink to this definition">¶</a></dt>
+<dd><p>Sets the mocked remote environment to expect the given <code class="docutils literal notranslate"><span class="pre">sessions</span></code>.</p>
+<p>Returns a list of <a class="reference internal" href="#fabric.testing.base.MockChannel" title="fabric.testing.base.MockChannel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockChannel</span></code></a> objects, one per input <a class="reference internal" href="#fabric.testing.base.Session" title="fabric.testing.base.Session"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Session</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.safety">
+<span class="sig-name descname"><span class="pre">safety</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote.safety" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run post-execution safety checks (eg ensuring expected calls happened).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.sanity">
+<span class="sig-name descname"><span class="pre">sanity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote.sanity" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run post-execution sanity checks (usually ‘was X called’ tests.)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2: </span>This method has been renamed to <a class="reference internal" href="#fabric.testing.base.MockRemote.safety" title="fabric.testing.base.MockRemote.safety"><code class="xref py py-obj docutils literal notranslate"><span class="pre">safety</span></code></a> &amp; will be removed in
+4.0</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote.start" title="Permalink to this definition">¶</a></dt>
+<dd><p>Start patching SSHClient with the stored sessions, returning channels.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.MockRemote.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockRemote.stop" title="Permalink to this definition">¶</a></dt>
+<dd><p>Stop patching SSHClient.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.testing.base.MockSFTP">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.testing.base.</span></span><span class="sig-name descname"><span class="pre">MockSFTP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.MockSFTP" title="Permalink to this definition">¶</a></dt>
+<dd><p>Class managing mocked SFTP remote state.</p>
+<p>Used in start/stop fashion in eg doctests; wrapped in the SFTP fixtures in
+conftest.py for main use.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2: </span>This class has been merged with <a class="reference internal" href="#fabric.testing.base.MockRemote" title="fabric.testing.base.MockRemote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote</span></code></a> which can now
+handle SFTP mocking too. Please switch to it!</p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.testing.base.MockSFTP.__weakref__">
+<span class="sig-name descname"><span class="pre">__weakref__</span></span><a class="headerlink" href="#fabric.testing.base.MockSFTP.__weakref__" title="Permalink to this definition">¶</a></dt>
+<dd><p>list of weak references to the object (if defined)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.testing.base.Session">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.testing.base.</span></span><span class="sig-name descname"><span class="pre">Session</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">waits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable_sftp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transfers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.Session" title="Permalink to this definition">¶</a></dt>
+<dd><p>A mock remote session of a single connection and 1 or more command execs.</p>
+<p>Allows quick configuration of expected remote state, and also helps
+generate the necessary test mocks used by <a class="reference internal" href="#fabric.testing.base.MockRemote" title="fabric.testing.base.MockRemote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote</span></code></a> itself. Only useful
+when handed into <a class="reference internal" href="#fabric.testing.base.MockRemote" title="fabric.testing.base.MockRemote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote</span></code></a>.</p>
+<p>The parameters <code class="docutils literal notranslate"><span class="pre">cmd</span></code>, <code class="docutils literal notranslate"><span class="pre">out</span></code>, <code class="docutils literal notranslate"><span class="pre">err</span></code>, <code class="docutils literal notranslate"><span class="pre">exit</span></code> and <code class="docutils literal notranslate"><span class="pre">waits</span></code> are all
+shorthand for the same constructor arguments for a single anonymous
+<a class="reference internal" href="#fabric.testing.base.Command" title="fabric.testing.base.Command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Command</span></code></a>; see <a class="reference internal" href="#fabric.testing.base.Command" title="fabric.testing.base.Command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Command</span></code></a> for details.</p>
+<p>To give fully explicit <a class="reference internal" href="#fabric.testing.base.Command" title="fabric.testing.base.Command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Command</span></code></a> objects, use the <code class="docutils literal notranslate"><span class="pre">commands</span></code> parameter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – </p></li>
+<li><p><strong>host</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – </p></li>
+<li><p><strong>port</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Sets up expectations that a connection will be generated to the given
+user, host and/or port. If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default), no expectations are
+generated / any value is accepted.</p></li>
+<li><p><strong>commands</strong> – <p>Iterable of <a class="reference internal" href="#fabric.testing.base.Command" title="fabric.testing.base.Command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Command</span></code></a> objects, used when mocking nontrivial sessions
+involving &gt;1 command execution per host. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Giving <code class="docutils literal notranslate"><span class="pre">cmd</span></code>, <code class="docutils literal notranslate"><span class="pre">out</span></code> etc alongside explicit <code class="docutils literal notranslate"><span class="pre">commands</span></code> is not
+allowed and will result in an error.</p>
+</div>
+</p></li>
+<li><p><strong>enable_sftp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – Whether to enable basic SFTP mocking support.</p></li>
+<li><p><strong>transfers</strong> – None if no transfers to expect; otherwise, should be a list of dicts of
+the form <code class="docutils literal notranslate"><span class="pre">{&quot;method&quot;:</span> <span class="pre">&quot;get|put&quot;,</span> <span class="pre">**kwargs}</span></code> where <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> are the
+kwargs expected in the relevant <a class="reference external" href="https://docs.paramiko.org/en/latest/api/sftp.html#paramiko.sftp_client.SFTPClient" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SFTPClient</span></code></a>
+method. (eg: <code class="docutils literal notranslate"><span class="pre">{&quot;method&quot;:</span> <span class="pre">&quot;put&quot;,</span> <span class="pre">&quot;localpath&quot;:</span> <span class="pre">&quot;/some/path&quot;}</span></code>)</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2: </span>Added the <code class="docutils literal notranslate"><span class="pre">enable_sftp</span></code> and <code class="docutils literal notranslate"><span class="pre">transfers</span></code> parameters.</p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fabric.testing.base.Session.__weakref__">
+<span class="sig-name descname"><span class="pre">__weakref__</span></span><a class="headerlink" href="#fabric.testing.base.Session.__weakref__" title="Permalink to this definition">¶</a></dt>
+<dd><p>list of weak references to the object (if defined)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.Session.generate_mocks">
+<span class="sig-name descname"><span class="pre">generate_mocks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.Session.generate_mocks" title="Permalink to this definition">¶</a></dt>
+<dd><p>Mocks <a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient</span></code></a> and <a class="reference external" href="https://docs.paramiko.org/en/latest/api/channel.html#paramiko.channel.Channel" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Channel</span></code></a>.</p>
+<p>Specifically, the client will expect itself to be connected to
+<code class="docutils literal notranslate"><span class="pre">self.host</span></code> (if given), the channels will be associated with the
+client’s <a class="reference external" href="https://docs.paramiko.org/en/latest/api/transport.html#paramiko.transport.Transport" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transport</span></code></a>, and the channels will
+expect/provide command-execution behavior as specified on the
+<a class="reference internal" href="#fabric.testing.base.Command" title="fabric.testing.base.Command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Command</span></code></a> objects supplied to this <a class="reference internal" href="#fabric.testing.base.Session" title="fabric.testing.base.Session"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Session</span></code></a>.</p>
+<p>The client is then attached as <code class="docutils literal notranslate"><span class="pre">self.client</span></code> and the channels as
+<code class="docutils literal notranslate"><span class="pre">self.channels</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">None</span></code> - this is mostly a “deferred setup” method and callers
+will just reference the above attributes (and call more methods) as
+needed.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fabric.testing.base.Session.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.Session.stop" title="Permalink to this definition">¶</a></dt>
+<dd><p>Stop any internal per-session mocks.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fabric.testing.base.ShellCommand">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fabric.testing.base.</span></span><span class="sig-name descname"><span class="pre">ShellCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">b''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">b''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">waits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.base.ShellCommand" title="Permalink to this definition">¶</a></dt>
+<dd><p>A pseudo-command that expects an interactive shell to be executed.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.7.</span></p>
+</div>
+</dd></dl>
+
+</section>
+<section id="module-fabric.testing.fixtures">
+<span id="testing-fixtures"></span><h2><code class="docutils literal notranslate"><span class="pre">testing.fixtures</span></code><a class="headerlink" href="#module-fabric.testing.fixtures" title="Permalink to this headline">¶</a></h2>
+<p><a class="reference external" href="https://pytest.org">pytest</a> fixtures for easy use of Fabric test helpers.</p>
+<p>To get Fabric plus this module’s dependencies (as well as those of the main
+<a class="reference internal" href="#module-fabric.testing.base" title="fabric.testing.base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fabric.testing.base</span></code></a> module which these fixtures wrap), <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span>
+<span class="pre">fabric[pytest]</span></code>.</p>
+<p>The simplest way to get these fixtures loaded into your test suite so Pytest
+notices them is to import them into a <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code> (<a class="reference external" href="http://pytest.readthedocs.io/en/latest/fixture.html#conftest-py-sharing-fixture-functions">docs</a>).
+For example, if you intend to use the <a class="reference internal" href="#fabric.testing.fixtures.remote" title="fabric.testing.fixtures.remote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remote</span></code></a> and <a class="reference internal" href="#fabric.testing.fixtures.client" title="fabric.testing.fixtures.client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">client</span></code></a> fixtures:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">fabric.testing.fixtures</span> <span class="kn">import</span> <span class="n">client</span><span class="p">,</span> <span class="n">remote</span>
+</pre></div>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.client">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">client</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.client" title="Permalink to this definition">¶</a></dt>
+<dd><p>Mocks <a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SSHClient</span></code></a> for testing calls to <code class="docutils literal notranslate"><span class="pre">connect()</span></code>.</p>
+<p>Yields a mocked <code class="docutils literal notranslate"><span class="pre">SSHClient</span></code> instance.</p>
+<p>This fixture updates <a class="reference external" href="https://docs.paramiko.org/en/latest/api/client.html#paramiko.client.SSHClient.get_transport" title="(in Paramiko)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_transport</span></code></a> to return a
+mock that appears active on first check, then inactive after, matching most
+tests’ needs by default:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> instantiates, with a None <code class="docutils literal notranslate"><span class="pre">.transport</span></code>.</p></li>
+<li><p>Calls to <code class="docutils literal notranslate"><span class="pre">.open()</span></code> test <code class="docutils literal notranslate"><span class="pre">.is_connected</span></code>, which returns <code class="docutils literal notranslate"><span class="pre">False</span></code> when
+<code class="docutils literal notranslate"><span class="pre">.transport</span></code> is falsey, and so the first open will call
+<code class="docutils literal notranslate"><span class="pre">SSHClient.connect</span></code> regardless.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.open()</span></code> then sets <code class="docutils literal notranslate"><span class="pre">.transport</span></code> to <code class="docutils literal notranslate"><span class="pre">SSHClient.get_transport()</span></code>, so
+<code class="docutils literal notranslate"><span class="pre">Connection.transport</span></code> is effectively
+<code class="docutils literal notranslate"><span class="pre">client.get_transport.return_value</span></code>.</p></li>
+<li><p>Subsequent activity will want to think the mocked SSHClient is
+“connected”, meaning we want the mocked transport’s <code class="docutils literal notranslate"><span class="pre">.active</span></code> to be
+<code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p>This includes <a class="reference internal" href="connection.html#fabric.connection.Connection.close" title="fabric.connection.Connection.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.close</span></code></a>, which short-circuits if
+<code class="docutils literal notranslate"><span class="pre">.is_connected</span></code>; having a statically <code class="docutils literal notranslate"><span class="pre">True</span></code> active flag means a full
+open -&gt; close cycle will run without error. (Only tests that double-close
+or double-open should have issues here.)</p></li>
+</ul>
+<p>End result is that:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.is_connected</span></code> behaves False after instantiation and before <code class="docutils literal notranslate"><span class="pre">.open</span></code>,
+then True after <code class="docutils literal notranslate"><span class="pre">.open</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.close</span></code> will work normally on 1st call</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.close</span></code> will behave “incorrectly” on subsequent calls (since it’ll
+think connection is still live.) Tests that check the idempotency of
+<code class="docutils literal notranslate"><span class="pre">.close</span></code> will need to tweak their mock mid-test.</p></li>
+</ul>
+<p>For ‘full’ fake remote session interaction (i.e. stdout/err
+reading/writing, channel opens, etc) see <a class="reference internal" href="#fabric.testing.fixtures.remote" title="fabric.testing.fixtures.remote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remote</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.connection">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">connection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.connection" title="Permalink to this definition">¶</a></dt>
+<dd><p>Yields a <a class="reference internal" href="connection.html#fabric.connection.Connection" title="fabric.connection.Connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection</span></code></a> object with mocked methods.</p>
+<p>Specifically:</p>
+<ul class="simple">
+<li><p>the hostname is set to <code class="docutils literal notranslate"><span class="pre">&quot;host&quot;</span></code> and the username to <code class="docutils literal notranslate"><span class="pre">&quot;user&quot;</span></code>;</p></li>
+<li><p>the primary API members (<a class="reference internal" href="connection.html#fabric.connection.Connection.run" title="fabric.connection.Connection.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.run</span></code></a>, <a class="reference internal" href="connection.html#fabric.connection.Connection.local" title="fabric.connection.Connection.local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Connection.local</span></code></a>, etc) are
+replaced with <code class="docutils literal notranslate"><span class="pre">mock.Mock</span></code> instances;</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">run.in_stream</span></code> config option is set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to avoid attempts
+to read from stdin (which typically plays poorly with pytest and other
+capturing test runners);</p></li>
+</ul>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.cxn">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">cxn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.cxn" title="Permalink to this definition">¶</a></dt>
+<dd><p>A convenience rebinding of <a class="reference internal" href="#fabric.testing.fixtures.connection" title="fabric.testing.fixtures.connection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connection</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.remote">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">remote</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.remote" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fixture allowing setup of a mocked remote session &amp; access to sub-mocks.</p>
+<p>Yields a <a class="reference internal" href="#fabric.testing.base.MockRemote" title="fabric.testing.base.MockRemote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote</span></code></a> object (which may need to be updated via
+<a class="reference internal" href="#fabric.testing.base.MockRemote.expect" title="fabric.testing.base.MockRemote.expect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote.expect</span></code></a>, <a class="reference internal" href="#fabric.testing.base.MockRemote.expect_sessions" title="fabric.testing.base.MockRemote.expect_sessions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote.expect_sessions</span></code></a>, etc; otherwise a
+default session will be used) &amp; calls <a class="reference internal" href="#fabric.testing.base.MockRemote.safety" title="fabric.testing.base.MockRemote.safety"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote.safety</span></code></a> and
+<a class="reference internal" href="#fabric.testing.base.MockRemote.stop" title="fabric.testing.base.MockRemote.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote.stop</span></code></a> on teardown.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.remote_with_sftp">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">remote_with_sftp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.remote_with_sftp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Like <a class="reference internal" href="#fabric.testing.fixtures.remote" title="fabric.testing.fixtures.remote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remote</span></code></a>, but with <code class="docutils literal notranslate"><span class="pre">enable_sftp=True</span></code>.</p>
+<p>To access the internal mocked SFTP client (eg for asserting SFTP
+functionality was called), note that the returned <code class="xref py py-obj docutils literal notranslate"><span class="pre">MockRemote</span></code> object has a
+<code class="docutils literal notranslate"><span class="pre">.sftp</span></code> attribute when created in this mode.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.sftp">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">sftp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.sftp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Fixture allowing setup of a mocked remote SFTP session.</p>
+<p>Yields a 3-tuple of: Transfer() object, SFTPClient object, and mocked OS
+module.</p>
+<p>For many/most tests which only want the Transfer and/or SFTPClient objects,
+see <a class="reference internal" href="#fabric.testing.fixtures.sftp_objs" title="fabric.testing.fixtures.sftp_objs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sftp_objs</span></code></a> and <a class="reference internal" href="#fabric.testing.fixtures.transfer" title="fabric.testing.fixtures.transfer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transfer</span></code></a> which wrap this fixture.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.sftp_objs">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">sftp_objs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sftp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.sftp_objs" title="Permalink to this definition">¶</a></dt>
+<dd><p>Wrapper for <a class="reference internal" href="#fabric.testing.fixtures.sftp" title="fabric.testing.fixtures.sftp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sftp</span></code></a> which only yields the Transfer and SFTPClient.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fabric.testing.fixtures.transfer">
+<span class="sig-prename descclassname"><span class="pre">fabric.testing.fixtures.</span></span><span class="sig-name descname"><span class="pre">transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sftp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fabric.testing.fixtures.transfer" title="Permalink to this definition">¶</a></dt>
+<dd><p>Wrapper for <a class="reference internal" href="#fabric.testing.fixtures.sftp" title="fabric.testing.fixtures.sftp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sftp</span></code></a> which only yields the Transfer object.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 2.1.</span></p>
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<p class="logo">
+  <a href="../index.html">
+    <img class="logo" src="../_static/logo.png" alt="Logo"/>
+    
+    <h1 class="logo logo-name">Fabric</h1>
+    
+  </a>
+</p>
+
+
+
+<p class="blurb">Pythonic remote execution</p>
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=fabric&repo=fabric&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/authentication.html">Authentication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/networking.html">Networking</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="auth.html"><code class="docutils literal notranslate"><span class="pre">auth</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="connection.html"><code class="docutils literal notranslate"><span class="pre">connection</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="exceptions.html"><code class="docutils literal notranslate"><span class="pre">exceptions</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="executor.html"><code class="docutils literal notranslate"><span class="pre">executor</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="group.html"><code class="docutils literal notranslate"><span class="pre">group</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="runners.html"><code class="docutils literal notranslate"><span class="pre">runners</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tasks.html"><code class="docutils literal notranslate"><span class="pre">tasks</span></code></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">testing</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer.html"><code class="docutils literal notranslate"><span class="pre">transfer</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="tunnels.html"><code class="docutils literal notranslate"><span class="pre">tunnels</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html"><code class="docutils literal notranslate"><span class="pre">util</span></code></a></li>
+</ul>
+
+
+<hr />
+<ul>
+    
+    <li class="toctree-l1"><a href="https://www.fabfile.org">Main website</a></li>
+    
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+<h3 class="donation">Donate/support</h3>
+
+
+
+
+
+
+
+<p>
+Professionally-supported Fabric is available with the
+<a href="https://tidelift.com/subscription/pkg/pypi-fabric?utm_source=pypi-fabric&utm_medium=referral&utm_campaign=docs">Tidelift Subscription</a>.
+</p>
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2026 Jeff Forcier.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 4.3.2</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.13</a>
+      
+      |
+      <a href="../_sources/api/testing.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-18486793-1']);
+      _gaq.push(['_setDomainName', 'none']);
+      _gaq.push(['_setAllowLinker', true]);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+    
+  </body>
+</html>
