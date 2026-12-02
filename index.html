@@ -22,9 +22,9 @@ pre.mermaid{background:transparent;text-align:center}
 code{font:0.9em Consolas,Menlo,monospace;background:var(--code);padding:1px 4px;border-radius:3px}
 </style></head><body><main>
 <h1>I crawled five documentation sites with Olostep. Here is what came back.</h1>
-<div class="by">Mumpe Cydrone, Kampala, Uganda. Run on 11 October 2026 on the free tier, with vLLM, Fabric and Snyk rerun on 15 October 2026. An independent test, with no affiliation to any site tested.</div>
+<div class="by">Mumpe Cydrone, Kampala, Uganda. Run on 11 October 2026 on the free tier, with vLLM, Fabric and Snyk rerun on 15 October 2026. Updated on 2 December 2026 with a check of whether the code text survived. An independent test, with no affiliation to any site tested.</div>
 
-<div class="box"><strong>In short.</strong> On 11 October, Olostep returned Markdown for the pages I requested, and fetching it cost no extra credits. The weak spot was finding the pages: vLLM returned 1 of 63, and two sites spent their page limit on raw source files and duplicate copies. When I reran on 15 October, vLLM returned 59 real pages in each of two runs. Fabric and Snyk still lose five page slots each to raw and duplicate files. Code blocks are the other weak spot. On my own Sphinx site, 7 of 203 survived.</div>
+<div class="box"><strong>In short.</strong> On 11 October, Olostep returned Markdown for the pages I requested, and fetching it cost no extra credits. The weak spot was finding the pages: vLLM returned 1 of 63, and two sites spent their page limit on raw source files and duplicate copies. When I reran on 15 October, vLLM returned 59 real pages in each of two runs. Fabric and Snyk still lose five page slots each to raw and duplicate files. Code blocks are the other weak spot. On my own Sphinx site, 7 of 203 survived as code blocks, yet the text of all 203 is still in the Markdown. Snyk's code was not measured, and my proposed fix for the wasted page slots is untested. The section &ldquo;What I tested, and what I did not&rdquo; lists every gap.</div>
 
 <h2>What I wanted to find out</h2>
 <p>AI agents and search tools read documentation as Markdown. If a crawl skips pages or mangles code, the model reads a damaged copy of the docs. I wanted to know how much of a real documentation site survives a crawl.</p>
@@ -137,11 +137,11 @@ F --> G[Scores and CSV files]
 <tr><td>Slack</td><td>11 Oct</td><td>80.2%</td><td>1.0%</td><td>50.2%</td></tr>
 <tr><td>vLLM</td><td>15 Oct, run A</td><td>3.8%</td><td>0.0%</td><td>96.0%</td></tr>
 <tr><td>vLLM</td><td>15 Oct, run B</td><td>3.9%</td><td>0.0%</td><td>85.8%</td></tr>
-<tr><td>Snyk</td><td>11 Oct</td><td>100% (see caveat)</td><td>none in sample</td><td>88.0%</td></tr>
-<tr><td>Snyk</td><td>15 Oct</td><td>100% (see caveat)</td><td>none in sample</td><td>88.3%</td></tr>
+<tr><td>Snyk</td><td>11 Oct</td><td>not measured (see caveat)</td><td>none in sample</td><td>88.0%</td></tr>
+<tr><td>Snyk</td><td>15 Oct</td><td>not measured (see caveat)</td><td>none in sample</td><td>88.3%</td></tr>
 </table></div>
 <p class="cap">vLLM's 11 October run returned a single page, so it is not scored. The two Fabric figures come from different crawls with different page sets.</p>
-<p>vLLM is built with MkDocs Material, and it scored 3.8% and 3.9% on code blocks in its two runs, close to Lugha's 3.4%. I have not opened vLLM pages by hand yet, so I treat that as a signal to check, not a conclusion.</p>
+<p>vLLM is built with MkDocs Material, and it scored 3.8% and 3.9% on code blocks in its two runs, close to Lugha's 3.4%. Those low scores need care. The section &ldquo;Is the code still there?&rdquo; below shows what I found when I opened the pages.</p>
 <p>These are counts from my script, not a judgement of quality, and I read them with care. The Markdown also carries the page's navigation menu and footer, which can lift link scores. Here is the top and the tail of Fabric's home page as Olostep returned it:</p>
 <pre>Welcome to Fabric's documentation![&para;](#welcome-to-fabric-s-documentation "Permalink to this headline")
 ======================================================================================================
@@ -159,26 +159,62 @@ Markdown:  Authorization: Bearer YOUR\_API\_KEY
 
 HTML:      api_key = os.environ["LUGHA_API_KEY"]
 Markdown:  api\_key \= os.environ\["LUGHA\_API\_KEY"\]</pre>
-<p>A model reading that Markdown sees escaped text, not code it can copy. Inline code in backticks, such as <code>invalid_api_key</code>, came through fine, so the loss is in block code. Fabric is also built with Sphinx and kept about a third of its code blocks, so Sphinx output is not lost everywhere. I have inspected one page, not a sample, so I do not know whether the Furo theme on my site is the cause.</p>
+<p>A model reading that Markdown sees escaped text, not a code block. Inline code in backticks, such as <code>invalid_api_key</code>, came through fine, so the loss is in block code. Fabric is also built with Sphinx and kept about a third of its code blocks, so Sphinx output is not lost everywhere. I opened one page by hand, and later checked all 203 blocks by script, see the next section. I did not test whether the Furo theme on my site is the cause.</p>
+
+<h3 style="font:600 1rem Arial,Helvetica,sans-serif">Is the code still there?</h3>
+<p>The structure score asks whether a block still looks like code. It does not ask whether the words are still there. Those are two different questions, and a low score on the first can sound like lost code. So on 2 December I checked the second one on the pages I had saved.</p>
+<p>For every code block in the saved HTML, I took each line and looked for its text in the Markdown. I ignored line breaks, indentation and backslashes, and I removed the empty anchor links described below.</p>
+<div class="scroll"><table>
+<tr><th>Site</th><th>Pages checked</th><th>Code blocks in HTML</th><th>Blocks with every line found</th><th>Structure score, from above</th></tr>
+<tr><td>vLLM, run B, 15 Oct</td><td>59</td><td>359</td><td>356 (99.2%)</td><td>3.9%</td></tr>
+<tr><td>Lugha, 11 Oct</td><td>49</td><td>203</td><td>203 (100%)</td><td>3.4%</td></tr>
+<tr><td>Fabric, 11 Oct</td><td>19</td><td>32</td><td>32 (100%)</td><td>31.2%</td></tr>
+<tr><td>Slack, Snyk</td><td colspan="4">not checked, I did not keep their pages</td></tr>
+</table></div>
+<p class="cap">Only vLLM's run B was saved, so run A is not covered. Fabric's 19 pages include the raw source files.</p>
+<p>So the code is nearly all there. What changes is its shape. The three vLLM blocks that did not match are two Mermaid diagrams and one Python example that I did not look into.</p>
+<p>Here is what vLLM's Markdown looks like. Across the whole run, the script recognised 14 of 359 blocks as code, all of them indented, none fenced. On the two pages where I read the Markdown line by line, the reasoning outputs page and the interleaved thinking page, each block sits on one line inside backticks, with its line breaks turned into spaces. Every source line starts with an empty link from the docs theme, shaped like <code>[](...#__codelineno-0-3)</code>. Across the 59 pages those empty links number 3,560 and make up about 31% of all the characters in the Markdown (291,178 of 946,024).</p>
+<div class="scroll"><table>
+<tr><th>vLLM page</th><th>Code blocks in HTML</th><th>Recognised as code by the script</th></tr>
+<tr><td>multimodal_inputs</td><td>40</td><td>1</td></tr>
+<tr><td>tool_calling</td><td>10</td><td>9</td></tr>
+<tr><td>reasoning_outputs</td><td>18</td><td>0</td></tr>
+</table></div>
+<p>On the reasoning outputs page I also saw a table turn into one cell per paragraph, which fits vLLM's 0% table score. An agent can still read the code. It has to read past the clutter first, and I did not test how much that costs it.</p>
 
 <h3 style="font:600 1rem Arial,Helvetica,sans-serif">A caveat on Snyk's 100%</h3>
-<p>On 11 October the script found 2 code blocks in the HTML of the Snyk pages, while the Markdown held 54 fenced code blocks. The script counts <code>&lt;pre&gt;</code> elements, and GitBook does not mark up most of its code that way, so the script saw almost none of it. The 100% therefore describes 2 blocks, not Snyk's code in general. I treat Snyk's code score as not measured. The method did not change on 15 October, so that 100% should be read the same way. The fix is to count GitBook's code blocks differently, and I have not done that yet.</p>
+<p>On 11 October the script found 2 code blocks in the HTML of the Snyk pages, while the Markdown held 54 fenced code blocks. The script counts <code>&lt;pre&gt;</code> elements, and GitBook does not mark up most of its code that way, so the script saw almost none of it. The 100% therefore describes 2 blocks, not Snyk's code in general. I treat Snyk's code score as not measured. The method did not change on 15 October, so that 100% means the same thing. The fix is to count GitBook's code blocks another way. I have not made that fix, so Snyk's code structure and its code text are both unmeasured here.</p>
 
 <h2>Challenges and how I solved them</h2>
 <p><strong>One address, one page.</strong> Starting Fabric at <code>/en/latest/</code> returned 1 page. Starting at <code>/en/latest/index.html</code> returned 5, which was my limit. I now start every crawl from an explicit page address.</p>
 <p><strong>The same start address, different answers.</strong> On 11 October, vLLM returned 9 real pages with a limit of 10, then 1 page with a limit of 63, from the same start address. On 15 October, the same address and limit returned 59 real pages in both runs. Slack returned 1 page on three attempts at a limit of 10, even from different start addresses, then all 81 at a limit of 81. I ran every site at least twice and report the spread instead of picking the best run.</p>
-<p><strong>The limit gets eaten.</strong> When the limit equals the page count, any extra file takes a real page's place. On 15 October, Fabric and Snyk each spent 5 credits on raw source files or <code>.md</code> copies again. My fix is to set the limit above the expected count and exclude those paths. I have not tested that yet.</p>
+<p><strong>The limit gets eaten.</strong> When the limit equals the page count, any extra file takes a real page's place. On 15 October, Fabric and Snyk each spent 5 credits on raw source files or <code>.md</code> copies again. My idea is to set the limit above the expected count and exclude those paths. I have not tested it, so I do not know whether it works.</p>
 <p><strong>Cost.</strong> I assumed fetching the Markdown would cost credits. It did not. My dashboard fell from 489 to 448 after a 41 page run, exactly one credit per crawled page.</p>
 <p><strong>My own counter.</strong> My first scoring showed 0% of Fabric's code blocks kept. After I taught the script to count indented code and to resolve links against the final address, rescoring the same saved 10 page sample gave 36.7%. The full 19 page run, which includes 6 raw source files, scored 31.2%. Same tool, different answers. The measurement was the problem, and it is why I now say which run each number comes from.</p>
 
 <h2>Lessons learned</h2>
-<p>A full page limit is not a full crawl, so check the list of pages, not only the count. Run it twice, because the same count can hide a different set of pages. Test your own measuring tool before you blame the tool you are measuring. When a fix is announced, rerun and keep the old numbers next to the new ones. And read the pricing page, then confirm it on the dashboard.</p>
+<p>A full page limit is not a full crawl, so check the list of pages, not only the count. Run it twice, because the same count can hide a different set of pages. Test your own measuring tool before you blame the tool you are measuring. Check what a number means before you quote it. My 3.9% for vLLM sounded like lost code. The words were still there, and only the shape was gone. When a fix is announced, rerun and keep the old numbers next to the new ones. And read the pricing page, then confirm it on the dashboard.</p>
+
+<h2>What I tested, and what I did not</h2>
+<div class="scroll"><table>
+<tr><th>Question</th><th>Status</th><th>Detail</th></tr>
+<tr><td>Were the pages found?</td><td>Measured</td><td>11 and 15 October, each site run at least twice. Fabric matched page by page, the others as counts.</td></tr>
+<tr><td>What does a page cost?</td><td>Measured</td><td>One credit per crawled page. The dashboard fell from 489 to 448 after a 41 page run, and fetching the Markdown added nothing in that run.</td></tr>
+<tr><td>Did code structure survive?</td><td>Measured for Fabric, Lugha, Slack and vLLM</td><td>Not measured for Snyk. My counter looks for pre elements and GitBook mostly does not use them. I did not fix the counter.</td></tr>
+<tr><td>Is the code text still there?</td><td>Checked for vLLM run B, Lugha and Fabric</td><td>Not checked for Slack or Snyk, because I did not keep their pages. The check ignores line breaks, indentation and backslashes.</td></tr>
+<tr><td>Why did vLLM score low?</td><td>Checked by hand on two pages, by script on all 59</td><td>Line breaks collapsed and an empty link sits on every line. I did not test whether the flattening comes from the crawl or from the theme's markup.</td></tr>
+<tr><td>Why did Lugha score low?</td><td>Not tested</td><td>Escaped text confirmed on one page, and all 203 blocks are present as text. I did not test whether the Furo theme is the cause.</td></tr>
+<tr><td>Would code copied from the Markdown run?</td><td>Not tested</td><td>With backslashes kept in the comparison, only 64.9% of vLLM blocks matched in full. The lines that failed all ended in a trailing backslash. I did not work out whether the crawl changes it or my own matching does.</td></tr>
+<tr><td>Tables and links</td><td>Measured as counts</td><td>Link scores may be lifted by menus and footers. I did not strip them to see by how much.</td></tr>
+<tr><td>Raw files and copies eating the page limit</td><td>Observed on 11 and 15 October</td><td>My fix, a higher limit plus excluded paths, is untested.</td></tr>
+<tr><td>Why did one vLLM crawl return 1 page, then 9, then 59?</td><td>Observed, cause unknown</td><td>The start address and limit were the same on the runs that disagreed.</td></tr>
+</table></div>
 
 <h2>Limits of this test</h2>
-<p>Five sites, one section from each large one, one location, two dates and default settings. The counter looks at structure, not readability. Code detection depends on <code>&lt;pre&gt;</code> elements, which works for Sphinx and fails for GitBook. Page counts are counts, not a page by page match, except for Fabric. I have inspected one Lugha page by hand, but not yet a fixed sample across the five sites. Treat the percentages as a starting point.</p>
+<p>Five sites, one section from each large one, one location, two dates and default settings. The counter looks at structure, not readability. Code detection depends on <code>&lt;pre&gt;</code> elements, which works for Sphinx and MkDocs Material and fails for GitBook. Page counts are counts, not a page by page match, except for Fabric. My hand checks cover one Lugha page and two vLLM pages, not a fixed sample across the five sites. Treat the percentages as a starting point.</p>
 
 <h2>Reproduce it</h2>
-<p>The script (<code>run_test.py</code>), the site register with robots.txt checks, the methodology and the saved pages for Lugha, Fabric and vLLM are in my GitHub repository. Slack and Snyk content is proprietary, so I kept those saved pages out and left their page lists and scores in the CSV files. The run log, with every crawl ID, is in <code>METHODOLOGY.md</code>. Run <code>python run_test.py --dry-run</code> to see the plan before you spend any credits.</p>
+<p>The script (<code>run_test.py</code>), the site register with robots.txt checks, the methodology and the saved pages for Lugha, Fabric and vLLM are in my GitHub repository. Slack and Snyk content is proprietary, so I kept those saved pages out and left their page lists and scores in the CSV files. The run log, with every crawl ID, is in <code>METHODOLOGY.md</code>. Run <code>python run_test.py --dry-run</code> to see the plan before you spend any credits. The code text check is <code>check_code_text.py</code>. It reads the saved files and spends no credits, for example <code>python check_code_text.py results vllm</code>.</p>
 </main>
 <script type="module">
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.esm.min.mjs";
